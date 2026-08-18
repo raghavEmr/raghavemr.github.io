@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MixParts Supply — Industrial Mixer Parts &amp; Spares</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16202b; --ink-2:#3d4a57; --muted:#69757f; --faint:#9aa6b1;
+  --line:#e3e8ed; --line-2:#eef1f4; --paper:#f5f7f9; --surface:#ffffff;
+  --slate:#132631; --slate-2:#1b3746; --slate-3:#24485a;
+  --amber:#f2a900; --amber-press:#d99700; --amber-soft:#fdf3da;
+  --ok:#1f9d57; --warn:#c9821a; --out:#c64336;
+  --fdisp:'Space Grotesk',system-ui,sans-serif;
+  --fbody:'Inter',system-ui,-apple-system,sans-serif;
+  --fmono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --sh-sm:0 1px 2px rgba(19,38,49,.06);
+  --sh:0 6px 20px -8px rgba(19,38,49,.18);
+  --sh-lg:0 24px 60px -22px rgba(19,38,49,.45);
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--fbody);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-size:15px}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select{font-family:inherit;font-size:15px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.mono{font-family:var(--fmono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* ============ HEADER ============ */
+.topbar{background:#0d1c24;color:#b9c5cd;font-size:12px}
+.topbar .wrap{display:flex;gap:20px;align-items:center;height:34px}
+.topbar .sp{margin-left:auto;display:flex;gap:18px}
+.topbar a{color:#b9c5cd;text-decoration:none}
+.topbar a:hover{color:#fff}
+
+header.masthead{background:var(--slate);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.masthead .wrap{display:flex;align-items:center;gap:22px;height:70px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;flex-shrink:0}
+.logo .mk{width:34px;height:34px;border-radius:8px;background:var(--amber);display:flex;align-items:center;justify-content:center}
+.logo .mk svg{width:22px;height:22px}
+.logo b{font-family:var(--fdisp);font-weight:700;font-size:19px;letter-spacing:-.02em;line-height:1}
+.logo span{display:block;font-family:var(--fmono);font-size:9px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-top:2px}
+
+.searchbar{flex:1;display:flex;background:#fff;border-radius:9px;overflow:hidden;box-shadow:var(--sh-sm);max-width:560px}
+.searchbar input{flex:1;border:none;padding:0 16px;color:var(--ink);height:44px;outline:none}
+.searchbar input::placeholder{color:var(--faint)}
+.searchbar button{background:var(--slate-3);color:#fff;padding:0 18px;display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px;transition:.15s}
+.searchbar button:hover{background:var(--slate-2)}
+.searchbar button svg{width:17px;height:17px}
+
+.head-actions{display:flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0}
+.hbtn{display:flex;align-items:center;gap:8px;color:#e7edf1;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:500;transition:.15s;text-align:left}
+.hbtn:hover{background:rgba(255,255,255,.08)}
+.hbtn svg{width:20px;height:20px;flex-shrink:0}
+.hbtn small{display:block;font-size:10.5px;color:#8ea1ac;line-height:1.2}
+.hbtn b{font-size:13px;font-weight:600;line-height:1.2}
+.cartpill{position:relative}
+.cartpill .badge{position:absolute;top:1px;right:5px;background:var(--amber);color:#231800;font-family:var(--fmono);font-size:10px;font-weight:600;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+/* category strip */
+.catstrip{background:var(--slate-2);border-top:1px solid rgba(255,255,255,.07)}
+.catstrip .wrap{display:flex;gap:2px;height:46px;align-items:center;overflow-x:auto}
+.catstrip a{color:#c6d2da;text-decoration:none;font-size:13px;font-weight:500;padding:7px 13px;border-radius:7px;white-space:nowrap;transition:.15s;cursor:pointer}
+.catstrip a:hover{background:rgba(255,255,255,.09);color:#fff}
+.catstrip a.all{color:var(--amber);font-weight:600}
+
+/* ============ CATALOG ============ */
+main{padding:24px 0 70px;min-height:60vh}
+.commandbar{background:linear-gradient(100deg,var(--slate) 0%,var(--slate-2) 100%);border-radius:14px;padding:26px 28px;color:#fff;margin-bottom:22px;position:relative;overflow:hidden}
+.commandbar::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 46px);pointer-events:none}
+.commandbar h1{font-family:var(--fdisp);font-size:25px;font-weight:600;letter-spacing:-.02em;margin:0 0 5px;position:relative}
+.commandbar p{margin:0;color:#aebcc5;font-size:14px;max-width:560px;position:relative}
+.commandbar .stats{display:flex;gap:26px;margin-top:16px;position:relative}
+.commandbar .stat b{font-family:var(--fmono);font-size:19px;font-weight:600;display:block}
+.commandbar .stat span{font-size:11px;color:#9fb0ba;letter-spacing:.04em}
+
+.catalog{display:grid;grid-template-columns:236px 1fr;gap:22px;align-items:start}
+.facets{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:4px 0;position:sticky;top:132px}
+.facet{border-bottom:1px solid var(--line-2);padding:15px 17px}
+.facet:last-child{border-bottom:none}
+.facet h4{margin:0 0 11px;font-family:var(--fdisp);font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-2)}
+.chk{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--slate-3);cursor:pointer}
+.chk .ct{margin-left:auto;font-family:var(--fmono);font-size:11px;color:var(--faint)}
+.chk:hover{color:var(--ink)}
+.facet .clearf{font-size:12px;color:var(--slate-3);font-weight:600;padding:2px 0;cursor:pointer}
+.facet .clearf:hover{text-decoration:underline}
+
+.toolbar{display:flex;align-items:center;gap:14px;margin-bottom:15px;flex-wrap:wrap}
+.toolbar .count{font-size:13px;color:var(--muted)}
+.toolbar .count b{color:var(--ink);font-family:var(--fmono)}
+.toolbar .active-chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--amber-soft);color:#7a5a00;border:1px solid #f0dca0;font-size:12px;font-weight:500;padding:4px 6px 4px 10px;border-radius:20px}
+.chip button{color:#b5872a;font-size:14px;line-height:1;padding:0 2px}
+.chip button:hover{color:#7a5a00}
+.sortsel{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.sortsel select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--surface);color:var(--ink);cursor:pointer}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.16s;cursor:pointer}
+.pcard:hover{border-color:#cfd8df;box-shadow:var(--sh);transform:translateY(-2px)}
+.pthumb{height:150px;position:relative;background:var(--surface);
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+  background-size:18px 18px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line-2)}
+.pthumb svg{width:78px;height:78px}
+.btag{position:absolute;top:9px;left:9px;font-family:var(--fmono);font-size:9.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;background:var(--slate);color:#fff;padding:3px 7px;border-radius:5px}
+.pbody{padding:13px 14px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
+.psku{font-family:var(--fmono);font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+.pname{font-weight:600;font-size:14.5px;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.pmeta{font-size:12px;color:var(--muted)}
+.pstock{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;margin-top:2px}
+.pstock .d{width:7px;height:7px;border-radius:50%}
+.pstock.in{color:var(--ok)} .pstock.in .d{background:var(--ok)}
+.pstock.low{color:var(--warn)} .pstock.low .d{background:var(--warn)}
+.pstock.out{color:var(--out)} .pstock.out .d{background:var(--out)}
+.pfoot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pprice{font-family:var(--fmono);font-weight:600;font-size:17px;color:var(--ink)}
+.pprice small{font-size:11px;color:var(--faint);font-weight:400}
+.addmini{background:var(--slate);color:#fff;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;transition:.15s}
+.addmini:hover{background:var(--slate-2)}
+.addmini:disabled{background:var(--line);color:var(--faint);cursor:not-allowed}
+.addmini svg{width:15px;height:15px}
+
+.noresults{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)}
+.noresults svg{width:48px;height:48px;opacity:.35;margin-bottom:14px}
+.noresults b{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}
+.noresults button{margin-top:14px;color:var(--slate-3);font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer}
+
+/* ============ PRODUCT DETAIL ============ */
+.crumb{font-size:13px;color:var(--muted);margin-bottom:16px}
+.crumb a{color:var(--slate-3);text-decoration:none;cursor:pointer}
+.crumb a:hover{text-decoration:underline}
+.pd{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:start}
+.pd-media{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+  background-size:24px 24px;height:360px;display:flex;align-items:center;justify-content:center;position:relative}
+.pd-media svg{width:170px;height:170px}
+.pd-media .btag{top:14px;left:14px;font-size:11px;padding:5px 10px}
+.pd-info h1{font-family:var(--fdisp);font-size:27px;font-weight:600;letter-spacing:-.02em;margin:2px 0 8px;line-height:1.15}
+.pd-sub{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted);margin-bottom:16px;flex-wrap:wrap}
+.pd-sub .mono{color:var(--ink-2)}
+.rating{display:flex;align-items:center;gap:5px;color:var(--warn);font-weight:600}
+.rating svg{width:15px;height:15px}
+.rating span{color:var(--muted);font-weight:400}
+.pd-price{font-family:var(--fmono);font-size:30px;font-weight:600;margin:6px 0}
+.pd-price small{font-size:13px;color:var(--muted);font-weight:400;font-family:var(--fbody)}
+.pd-blurb{color:var(--ink-2);font-size:14.5px;margin:12px 0 20px;line-height:1.6}
+.buybox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px}
+.buybox .stockline{margin-bottom:14px}
+.qtywrap{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.qtywrap label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.stepper{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.stepper button{width:38px;height:40px;font-size:18px;font-weight:600;color:var(--ink-2);background:var(--paper)}
+.stepper button:hover{background:var(--line-2)}
+.stepper input{width:52px;text-align:center;border:none;font-family:var(--fmono);font-weight:600;font-size:15px;outline:none}
+.btn-primary{background:var(--amber);color:#231800;font-weight:700;font-size:15px;padding:13px 20px;border-radius:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;transition:.15s}
+.btn-primary:hover{background:var(--amber-press)}
+.btn-primary:disabled{background:var(--line);color:var(--faint);cursor:not-allowed}
+.btn-primary svg{width:19px;height:19px}
+.specs{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.specs h3{font-family:var(--fdisp);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-2);padding:14px 18px;border-bottom:1px solid var(--line-2);margin:0}
+.specrow{display:flex;justify-content:space-between;padding:11px 18px;font-size:13.5px;border-bottom:1px solid var(--line-2)}
+.specrow:last-child{border-bottom:none}
+.specrow .sk{color:var(--muted)}
+.specrow .sv{font-family:var(--fmono);color:var(--ink);font-weight:500}
+@media(max-width:820px){.pd{grid-template-columns:1fr;gap:22px}.pd-media{height:280px}}
+
+/* ============ CART DRAWER ============ */
+.overlay{position:fixed;inset:0;background:rgba(15,28,36,.5);z-index:50;opacity:0;visibility:hidden;transition:.22s;backdrop-filter:blur(2px)}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:410px;max-width:92vw;background:var(--surface);z-index:51;box-shadow:var(--sh-lg);transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.drawer-head h2{font-family:var(--fdisp);font-size:17px;font-weight:600;margin:0}
+.drawer-head .x{margin-left:auto;width:34px;height:34px;border-radius:8px;color:var(--muted);font-size:20px;display:flex;align-items:center;justify-content:center}
+.drawer-head .x:hover{background:var(--line-2);color:var(--ink)}
+.drawer-body{flex:1;overflow-y:auto;padding:14px 18px}
+.citem{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-2)}
+.citem .cthumb{width:56px;height:56px;border-radius:8px;border:1px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+.citem .cthumb svg{width:34px;height:34px}
+.citem .cinfo{flex:1;min-width:0}
+.citem .cinfo b{font-size:13.5px;font-weight:600;display:block;line-height:1.3}
+.citem .cinfo .csku{font-family:var(--fmono);font-size:10.5px;color:var(--faint)}
+.citem .cinfo .cbrand{font-size:11.5px;color:var(--muted)}
+.miniqty{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;margin-top:7px}
+.miniqty button{width:26px;height:26px;font-size:14px;color:var(--ink-2);background:var(--paper)}
+.miniqty button:hover{background:var(--line-2)}
+.miniqty span{width:34px;display:flex;align-items:center;justify-content:center;font-family:var(--fmono);font-size:13px;font-weight:600}
+.citem .cright{text-align:right;display:flex;flex-direction:column;justify-content:space-between}
+.citem .cprice{font-family:var(--fmono);font-weight:600;font-size:14px}
+.citem .crm{font-size:11.5px;color:var(--faint);margin-top:auto}
+.citem .crm:hover{color:var(--out)}
+.drawer-empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.drawer-empty svg{width:44px;height:44px;opacity:.3;margin-bottom:12px}
+.drawer-foot{border-top:1px solid var(--line);padding:18px 20px;background:var(--paper)}
+.sumrow{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:7px}
+.sumrow.total{color:var(--ink);font-weight:600;font-size:17px;margin:10px 0 14px}
+.sumrow.total .mono{font-size:19px}
+
+/* ============ CHECKOUT ============ */
+.checkout{display:grid;grid-template-columns:1fr 372px;gap:26px;align-items:start}
+@media(max-width:900px){.checkout{grid-template-columns:1fr}}
+.co-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
+.co-card h3{font-family:var(--fdisp);font-size:15px;font-weight:600;margin:0 0 3px;display:flex;align-items:center;gap:9px}
+.co-card .step-n{width:24px;height:24px;border-radius:50%;background:var(--slate);color:#fff;font-family:var(--fmono);font-size:12px;display:flex;align-items:center;justify-content:center}
+.co-card .desc{color:var(--muted);font-size:13px;margin:0 0 16px 33px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:var(--surface);color:var(--ink);outline:none;transition:.15s}
+.field input:focus,.field select:focus{border-color:var(--slate-3);box-shadow:0 0 0 3px rgba(36,72,90,.1)}
+.field input.err{border-color:var(--out);box-shadow:0 0 0 3px rgba(198,67,54,.1)}
+.field .fe{color:var(--out);font-size:12px;margin-top:5px;display:none}
+.field.showerr .fe{display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.delivery-opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.delivery-opt:hover{border-color:#cfd8df}
+.delivery-opt.sel{border-color:var(--slate-3);box-shadow:0 0 0 2px rgba(36,72,90,.14)}
+.delivery-opt input{accent-color:var(--slate-3);width:17px;height:17px}
+.delivery-opt .do-info{flex:1}
+.delivery-opt .do-info b{font-size:14px;display:block}
+.delivery-opt .do-info span{font-size:12.5px;color:var(--muted)}
+.delivery-opt .do-price{font-family:var(--fmono);font-weight:600}
+.co-summary{position:sticky;top:132px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.co-summary h3{font-family:var(--fdisp);font-size:15px;font-weight:600;margin:0 0 14px}
+.co-line{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13px}
+.co-line .ql{font-family:var(--fmono);color:var(--muted);flex-shrink:0}
+.co-line .nm{flex:1;line-height:1.35}
+.co-line .pr{font-family:var(--fmono);font-weight:500}
+.co-totals{padding-top:12px}
+.login-nudge{background:var(--amber-soft);border:1px solid #f0dca0;border-radius:10px;padding:12px 14px;font-size:13px;color:#6b5200;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.login-nudge b{cursor:pointer;text-decoration:underline}
+
+/* ============ CONFIRMATION ============ */
+.confirm{max-width:560px;margin:20px auto;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:44px 34px}
+.confirm .tick{width:66px;height:66px;border-radius:50%;background:var(--ok);display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px}
+.confirm .tick svg{width:34px;height:34px}
+.confirm h1{font-family:var(--fdisp);font-size:24px;font-weight:600;margin:0 0 6px}
+.confirm p{color:var(--muted);margin:0 0 20px}
+.confirm .ordbox{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:left;margin-bottom:22px}
+.confirm .ordbox .r{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}
+.confirm .ordbox .r .k{color:var(--muted)}
+.confirm .ordbox .r .v{font-family:var(--fmono);font-weight:500}
+.confirm .ordbox .r.big .v{font-size:17px;color:var(--ink)}
+
+/* ============ MODAL (login) ============ */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.2s}
+.modal.open{opacity:1;visibility:visible}
+.modal-bg{position:absolute;inset:0;background:rgba(15,28,36,.55);backdrop-filter:blur(3px)}
+.modal-card{position:relative;background:var(--surface);border-radius:16px;width:420px;max-width:100%;box-shadow:var(--sh-lg);padding:30px;transform:translateY(12px);transition:.22s}
+.modal.open .modal-card{transform:none}
+.modal-card .x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;color:var(--muted);font-size:19px;display:flex;align-items:center;justify-content:center}
+.modal-card .x:hover{background:var(--line-2)}
+.modal-card h2{font-family:var(--fdisp);font-size:21px;font-weight:600;margin:0 0 4px}
+.modal-card .msub{color:var(--muted);font-size:13.5px;margin:0 0 20px}
+.demo-hint{background:var(--slate);color:#c9d5dd;font-size:12px;border-radius:9px;padding:10px 12px;margin-bottom:18px;font-family:var(--fmono);line-height:1.5}
+.demo-hint b{color:var(--amber)}
+.modal-foot{margin-top:6px}
+.modal-foot button{width:100%}
+.modal-switch{text-align:center;font-size:13px;color:var(--muted);margin-top:16px}
+.modal-switch b{color:var(--slate-3);cursor:pointer}
+
+/* ============ dataLayer DEV TAB ============ */
+.dl-tab{position:fixed;bottom:18px;right:18px;z-index:70;background:var(--slate);color:#cdd9e0;border:1px solid #2b4b5b;border-radius:10px;padding:9px 13px;font-family:var(--fmono);font-size:11.5px;font-weight:500;display:flex;align-items:center;gap:8px;box-shadow:var(--sh);transition:.15s}
+.dl-tab:hover{color:#fff;border-color:var(--amber)}
+.dl-tab .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.dl-panel{position:fixed;bottom:18px;right:18px;z-index:71;width:380px;max-width:calc(100vw - 36px);max-height:70vh;background:#0f1e26;border:1px solid #2b4b5b;border-radius:12px;box-shadow:var(--sh-lg);display:none;flex-direction:column;color:#cdd9e0}
+.dl-panel.open{display:flex}
+.dl-phead{padding:11px 14px;border-bottom:1px solid #23404e;display:flex;align-items:center;gap:9px}
+.dl-phead b{font-family:var(--fdisp);font-size:13px;color:#fff}
+.dl-phead .sub{font-family:var(--fmono);font-size:9.5px;color:#7d94a0;letter-spacing:.06em}
+.dl-phead .x{margin-left:auto;color:#7d94a0;font-size:17px;width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.dl-phead .x:hover{background:#1c3441;color:#fff}
+.dl-list{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.dl-list::-webkit-scrollbar{width:7px}.dl-list::-webkit-scrollbar-thumb{background:#294553;border-radius:6px}
+.dl-ev{background:#132833;border:1px solid #234050;border-left:3px solid var(--amber);border-radius:8px;padding:8px 10px}
+.dl-ev .en{font-family:var(--fmono);font-size:12px;font-weight:600;color:#ffcf6b;display:flex;align-items:center;gap:7px}
+.dl-ev .en .t{margin-left:auto;font-size:9.5px;color:#6f8794;font-weight:400}
+.dl-ev pre{margin:6px 0 0;font-family:var(--fmono);font-size:10.5px;color:#a9c1cd;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.dl-note{padding:10px 14px;border-top:1px solid #23404e;font-size:11px;color:#7d94a0;line-height:1.5}
+
+/* ============ FOOTER ============ */
+footer{background:var(--slate);color:#9fb0ba;margin-top:40px}
+footer .wrap{padding:34px 20px 26px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
+footer h5{font-family:var(--fdisp);color:#fff;font-size:13px;margin:0 0 12px;letter-spacing:.02em}
+footer a{display:block;color:#9fb0ba;text-decoration:none;font-size:13px;padding:4px 0}
+footer a:hover{color:#fff}
+footer .ftlogo b{font-family:var(--fdisp);color:#fff;font-size:17px}
+footer .ftlogo p{font-size:12.5px;line-height:1.6;margin:8px 0 0;max-width:230px}
+.copybar{border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:#7d8f99}
+.copybar .wrap{padding:14px 20px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}}
+
+/* ============ TOAST ============ */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(40px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:11px;font-size:13.5px;font-weight:500;box-shadow:var(--sh-lg);z-index:80;opacity:0;transition:.26s;pointer-events:none;display:flex;align-items:center;gap:10px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg{width:18px;height:18px;color:var(--amber)}
+
+/* ============ RESPONSIVE ============ */
+.menutoggle{display:none}
+@media(max-width:900px){
+  .catalog{grid-template-columns:1fr}
+  .facets{position:static;display:none}
+  .facets.show{display:block}
+  .menutoggle{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 13px;font-size:13px;font-weight:600;color:var(--ink-2)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .topbar,.searchbar-desktop-hint{display:none}
+  .hbtn small{display:none}
+}
+@media(max-width:620px){
+  .masthead .wrap{flex-wrap:wrap;height:auto;padding:12px 0;gap:12px}
+  .searchbar{order:3;flex-basis:100%;max-width:none}
+  .grid{grid-template-columns:1fr}
+  .commandbar .stats{flex-wrap:wrap;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- top utility bar -->
+<div class="topbar">
+  <div class="wrap">
+    <span>🚚 Free freight on orders over £750</span>
+    <div class="sp">
+      <a>Bulk quotes</a><a>Datasheets</a><a>Support: 0800 555 0199</a>
+    </div>
+  </div>
+</div>
+
+<!-- masthead -->
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" onclick="navigate('catalog')">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#231800" stroke-width="1.8"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-2.2-4-6.4-4-7.4-1M14.4 12c4-2.2 4-6.4 1-7.4M12 14.4c2.2 4 6.4 4 7.4 1M9.6 12c-4 2.2-4 6.4-1 7.4"/></svg></span>
+      <span><b>MixParts</b><span>Supply Co.</span></span>
+    </a>
+    <div class="searchbar">
+      <input id="searchInput" type="search" placeholder="Search part number, name or brand…" autocomplete="off">
+      <button onclick="submitSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Search</button>
+    </div>
+    <div class="head-actions">
+      <button class="hbtn" id="accountBtn" onclick="accountClick()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+        <span><small id="accSmall">Account</small><b id="accName">Sign in</b></span>
+      </button>
+      <button class="hbtn cartpill" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.2L21 8H7"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="19" cy="20.5" r="1.2"/></svg>
+        <span class="badge" id="cartBadge">0</span>
+        <span><small>Cart</small><b id="cartTotalMini">£0</b></span>
+      </button>
+    </div>
+  </div>
+  <div class="catstrip">
+    <div class="wrap" id="catStrip"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="view"><!-- rendered --></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ftlogo">
+      <b>MixParts Supply Co.</b>
+      <p>Genuine spares and consumables for Lightnin, Plenty and Philadelphia industrial mixers. Trade accounts welcome.</p>
+    </div>
+    <div><h5>Shop</h5><a onclick="filterByCategory('Impellers')">Impellers</a><a onclick="filterByCategory('Seals')">Seals &amp; gaskets</a><a onclick="filterByCategory('Drives')">Drives &amp; gearboxes</a><a onclick="filterByCategory('Bearings')">Bearings</a></div>
+    <div><h5>Support</h5><a>Order tracking</a><a>Returns</a><a>Technical help</a><a>Datasheets</a></div>
+    <div><h5>Company</h5><a>About us</a><a>Trade accounts</a><a>Contact</a><a>Terms</a></div>
+  </div>
+  <div class="copybar"><div class="wrap"><span>© 2026 MixParts Supply Co. — demo store</span><span>VAT reg 000 0000 00</span><span>Prices exclude VAT</span></div></div>
+</footer>
+
+<!-- cart drawer -->
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h2>Your cart</h2>
+    <button class="x" onclick="closeCart()" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" style="display:none">
+    <div class="sumrow"><span>Subtotal (ex. VAT)</span><span class="mono" id="cartSubtotal">£0</span></div>
+    <div class="sumrow total"><span>Total</span><span class="mono" id="cartTotal">£0</span></div>
+    <button class="btn-primary" onclick="goCheckout()">Checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</aside>
+
+<!-- login modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-bg" onclick="closeLogin()"></div>
+  <div class="modal-card">
+    <button class="x" onclick="closeLogin()" aria-label="Close">✕</button>
+    <h2 id="loginTitle">Sign in</h2>
+    <p class="msub" id="loginSub">Access your trade account, orders and saved carts.</p>
+    <div class="demo-hint">Demo store — enter <b>any</b> email &amp; password to sign in. Signing in sets a GA4 <b>user_id</b>.</div>
+    <div class="field" id="fldName" style="display:none">
+      <label>Full name</label>
+      <input id="liName" type="text" placeholder="Jordan Ellis">
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input id="liEmail" type="email" placeholder="you@company.com">
+      <div class="fe">Enter an email to continue.</div>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input id="liPass" type="password" placeholder="••••••••">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary" onclick="doLogin()" id="loginSubmit">Sign in</button>
+    </div>
+    <div class="modal-switch" id="loginSwitch">New here? <b onclick="toggleLoginMode()">Create a trade account</b></div>
+  </div>
+</div>
+
+<!-- dataLayer dev tools -->
+<button class="dl-tab" id="dlTab" onclick="toggleDL()"><span class="dot"></span>dataLayer <span id="dlCount">0</span></button>
+<div class="dl-panel" id="dlPanel">
+  <div class="dl-phead">
+    <b>dataLayer</b><span class="sub">GA4 · live push log</span>
+    <button class="x" onclick="toggleDL()">✕</button>
+  </div>
+  <div class="dl-list" id="dlList"></div>
+  <div class="dl-note">Every ecommerce action pushes a GA4-recommended event here. This is exactly what a GTM container will read. Clean payloads = clean reports.</div>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   MixParts Supply — demo storefront
+   Analytics: clean GA4 ecommerce dataLayer, ready for Google Tag Manager.
+   (No localStorage — state is in-memory so it runs anywhere, incl. preview.)
+   ===================================================================== */
+
+/* ---------- Catalog data ---------- */
+const BUSINESS_UNIT = { Lightnin:"Top-Entry Mixers", Plenty:"Side-Entry Mixers", Philadelphia:"Custom Solutions" };
+const CATEGORIES = ["Impellers","Seals","Drives","Bearings","Couplings","Shafts","Motors","Fasteners"];
+const CUR = "GBP", SYM = "£";
+
+const PRODUCTS = [
+  {id:"LTN-2201", name:"Flexible Motor Coupling",       brand:"Lightnin",     cat:"Couplings", price:125,  stock:48, rating:4.6, reviews:34, icon:"coupling", blurb:"Vibration-damping jaw coupling for top-entry drive shafts. Zero-backlash spider insert rated to 90°C.", specs:{Material:"Cast iron / NBR",Bore:"28 mm",Torque:"210 Nm",Weight:"1.4 kg"}},
+  {id:"LTN-3310", name:"Right-Angle Gear Drive 15:1",   brand:"Lightnin",     cat:"Drives",    price:1250, stock:6,  rating:4.8, reviews:12, icon:"gear",     blurb:"Sealed helical-bevel reducer for heavy top-entry agitators. Cast housing, lifetime-lubricated.", specs:{Ratio:"15:1",Material:"Cast iron",Input:"1450 rpm",Weight:"22 kg"}},
+  {id:"LTN-1102", name:"Drive Shaft, 316 Stainless",    brand:"Lightnin",     cat:"Shafts",    price:430,  stock:15, rating:4.7, reviews:9,  icon:"shaft",    blurb:"Precision-ground 316L wetted shaft, 1500 mm working length. Balanced to ISO G6.3.", specs:{Material:"316L SS",Diameter:"40 mm",Length:"1500 mm",Finish:"Ra 0.8"}},
+  {id:"LTN-9901", name:"Gearbox Oil Seal Kit",          brand:"Lightnin",     cat:"Seals",     price:68,   stock:60, rating:4.5, reviews:41, icon:"seal",     blurb:"Complete replacement lip-seal and O-ring kit for LTN top-entry gearboxes.", specs:{Material:"FKM (Viton)",Contents:"6 pcs",Temp:"-20 to 200°C",Standard:"DIN 3760"}},
+  {id:"PLN-4405", name:"A310 Hydrofoil Impeller",       brand:"Plenty",       cat:"Impellers", price:340,  stock:22, rating:4.9, reviews:57, icon:"impeller", blurb:"High-efficiency axial-flow hydrofoil for blending and heat transfer. Low shear, high pumping.", specs:{Material:"316 SS",Diameter:"450 mm",Blades:"3",Flow:"Axial"}},
+  {id:"PLN-4420", name:"A320 Wide-Blade Impeller",      brand:"Plenty",       cat:"Impellers", price:395,  stock:9,  rating:4.7, reviews:23, icon:"impeller", blurb:"Solidity hydrofoil for gas dispersion and solids suspension in side-entry service.", specs:{Material:"Duplex SS",Diameter:"500 mm",Blades:"3",Flow:"Axial"}},
+  {id:"PLN-5501", name:"Steady Bearing Assembly",       brand:"Plenty",       cat:"Bearings",  price:215,  stock:0,  rating:4.4, reviews:18, icon:"bearing",  blurb:"Bottom steady bearing with replaceable PTFE sleeve for long overhung shafts.", specs:{Sleeve:"PTFE / carbon",Bore:"40 mm",Load:"Radial",Housing:"316 SS"}},
+  {id:"PLN-6600", name:"Side-Entry Motor, 5.5 kW",      brand:"Plenty",       cat:"Motors",    price:1890, stock:4,  rating:4.8, reviews:7,  icon:"motor",    blurb:"IE3 flange motor pre-machined for Plenty side-entry mounts. IP55, 400 V 3-phase.", specs:{Power:"5.5 kW",Speed:"1450 rpm",Frame:"IE3 / IP55",Voltage:"400 V"}},
+  {id:"PHL-7701", name:"Mechanical Shaft Seal",         brand:"Philadelphia", cat:"Seals",     price:89,   stock:120,rating:4.6, reviews:88, icon:"seal",     blurb:"Single mechanical face seal for dry-running protection on custom mixer shafts.", specs:{Faces:"SiC / Carbon",Bore:"35 mm",Pressure:"10 bar",Temp:"180°C"}},
+  {id:"PHL-7710", name:"Cartridge Seal, Double",        brand:"Philadelphia", cat:"Seals",     price:560,  stock:11, rating:4.9, reviews:15, icon:"seal",     blurb:"Pre-set double cartridge seal with flush plan for hazardous duty. Drop-in fit.", specs:{Faces:"SiC / SiC",Bore:"50 mm",Plan:"API 53B",Temp:"220°C"}},
+  {id:"PHL-2205", name:"Baffle Plate Set (4)",          brand:"Philadelphia", cat:"Impellers", price:275,  stock:18, rating:4.5, reviews:11, icon:"impeller", blurb:"Removable wall baffles to break vortex and improve blend time in custom vessels.", specs:{Material:"316 SS",Width:"T/12",Qty:"4 plates",Mount:"Clamp"}},
+  {id:"PHL-8801", name:"Blade Bolt Kit (12)",           brand:"Philadelphia", cat:"Fasteners", price:42,   stock:300,rating:4.7, reviews:64, icon:"bolt",     blurb:"A4-80 stainless bolt, nut and washer kit for impeller blade retention.", specs:{Material:"A4-80 SS",Size:"M12 × 45",Qty:"12 sets",Torque:"80 Nm"}},
+];
+
+const ICONS = {
+  coupling:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4a57" stroke-width="1.3"><rect x="2.5" y="8" width="7" height="8" rx="1"/><rect x="14.5" y="8" width="7" height="8" rx="1"/><path d="M9.5 12h5"/><circle cx="6" cy="12" r="1.1"/><circle cx="18" cy="12" r="1.1"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4a57" stroke-width="1.3"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.3M12 18.2v3.3M2.5 12h3.3M18.2 12h3.3M5.2 5.2l2.3 2.3M16.5 16.5l2.3 2.3M18.8 5.2l-2.3 2.3M7.5 16.5l-2.3 2.3"/></svg>',
+  impeller:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4a57" stroke-width="1.3"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c-2.4-4.2-6.6-4.2-7.6-1.1M14.2 12c4.2-2.4 4.2-6.6 1.1-7.6M12 14.2c2.4 4.2 6.6 4.2 7.6 1.1M9.8 12c-4.2 2.4-4.2 6.6-1.1 7.6"/></svg>',
+  seal:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4a57" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="12" cy="12" r="6"/></svg>',
+  bearing:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4a57" stroke-width="1.3"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4.8" r="1.3"/><circle cx="12" cy="19.2" r="1.3"/><circle cx="4.8" cy="12" r="1.3"/><circle cx="19.2" cy="12" r="1.3"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4a57" stroke-width="1.3"><path d="M8.5 4h7l-1.2 4.2h-4.6z"/><path d="M9.5 8.2v9.6L12 20.5l2.5-2.7V8.2"/></svg>',
+  shaft:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4a57" stroke-width="1.3"><rect x="3" y="10.5" width="18" height="3" rx="1.5"/><path d="M6 10.5V8M9 10.5V8M18 13.5v2"/></svg>',
+  motor:'<svg viewBox="0 0 24 24" fill="none" stroke="#3d4a57" stroke-width="1.3"><rect x="4" y="7" width="12" height="10" rx="2"/><path d="M16 9.5h3v5h-3M7 4.5v2.5M12 4.5v2.5"/></svg>',
+};
+
+/* ---------- App state ---------- */
+const app = {
+  view:"catalog", productId:null, qty:1,
+  cart:[],                 // {id, qty}
+  user:null,               // {name, email, id}
+  search:"", filters:{brand:[], category:[], inStock:false}, sort:"featured",
+  delivery:"standard", loginMode:"signin", order:null, facetsOpen:false,
+};
+
+/* ---------- Utils ---------- */
+const $ = s => document.querySelector(s);
+const prod = id => PRODUCTS.find(p => p.id === id);
+const money = n => SYM + n.toLocaleString("en-GB", {minimumFractionDigits:0, maximumFractionDigits:0});
+const cartCount = () => app.cart.reduce((s,i)=>s+i.qty,0);
+const cartSubtotal = () => app.cart.reduce((s,i)=>s + prod(i.id).price*i.qty, 0);
+const stockState = p => p.stock===0 ? "out" : p.stock<=10 ? "low" : "in";
+const stockLabel = p => p.stock===0 ? "Out of stock" : p.stock<=10 ? `Low stock — ${p.stock} left` : "In stock";
+
+/* =====================================================================
+   GA4 dataLayer  —  the "right way"
+   Standard event names + ecommerce clearing pattern GTM expects.
+   ===================================================================== */
+window.dataLayer = window.dataLayer || [];
+let dlLog = [];
+
+function itemPayload(p, qty){
+  const o = { item_id:p.id, item_name:p.name, item_brand:p.brand, item_category:p.cat, business_unit:BUSINESS_UNIT[p.brand], price:p.price };
+  if(qty) o.quantity = qty;
+  return o;
+}
+function pushEcom(event, ecommerce, extra){
+  window.dataLayer.push({ ecommerce: null });                 // clear previous object
+  const payload = Object.assign({ event, ecommerce }, extra||{});
+  window.dataLayer.push(payload);
+  logDL(payload);
+}
+function pushEvent(event, params){
+  const payload = Object.assign({ event }, params||{});
+  window.dataLayer.push(payload);
+  logDL(payload);
+}
+function setUserId(id){ window.dataLayer.push({ user_id: id }); logDL({ "(set) user_id": id }); }
+
+function logDL(obj){
+  dlLog.unshift({ t:new Date().toTimeString().slice(0,8), obj });
+  if(dlLog.length>30) dlLog.pop();
+  $("#dlCount").textContent = dlLog.length;
+  renderDL();
+}
+function renderDL(){
+  const list = $("#dlList");
+  list.innerHTML = dlLog.map(e=>{
+    const name = e.obj.event || Object.keys(e.obj)[0];
+    const body = JSON.stringify(e.obj, null, 1).replace(/^\{|\}$/g,"").trim();
+    return `<div class="dl-ev"><div class="en">${name}<span class="t">${e.t}</span></div><pre>${body}</pre></div>`;
+  }).join("");
+}
+function toggleDL(){ $("#dlPanel").classList.toggle("open"); }
+
+/* =====================================================================
+   ROUTER / RENDER
+   ===================================================================== */
+function navigate(view, id){
+  app.view = view;
+  if(id){ app.productId = id; app.qty = 1; }
+  window.scrollTo({top:0, behavior:"smooth"});
+  render();
+}
+function render(){
+  syncHeader();
+  const v = $("#view");
+  if(app.view==="catalog")  v.innerHTML = renderCatalog();
+  if(app.view==="product")  v.innerHTML = renderProduct();
+  if(app.view==="checkout") v.innerHTML = renderCheckout();
+  if(app.view==="confirm")  v.innerHTML = renderConfirm();
+  bindDynamic();
+  // fire the relevant page event
+  if(app.view==="catalog")  pushEcom("view_item_list", { item_list_name: currentListName(), items: visibleProducts().map(p=>itemPayload(p)) });
+  if(app.view==="product")  pushEcom("view_item", { currency:CUR, value:prod(app.productId).price, items:[itemPayload(prod(app.productId))] });
+  if(app.view==="checkout" && app.cart.length) pushEcom("begin_checkout", { currency:CUR, value:cartSubtotal(), items: app.cart.map(i=>itemPayload(prod(i.id), i.qty)) });
+}
+
+function syncHeader(){
+  $("#cartBadge").textContent = cartCount();
+  $("#cartTotalMini").textContent = money(cartSubtotal());
+  if(app.user){
+    $("#accSmall").textContent = "Hello,";
+    $("#accName").textContent = app.user.name.split(" ")[0];
+  } else {
+    $("#accSmall").textContent = "Account";
+    $("#accName").textContent = "Sign in";
+  }
+}
+
+/* ---------- Catalog ---------- */
+function currentListName(){
+  if(app.search) return `Search: ${app.search}`;
+  if(app.filters.category.length===1) return app.filters.category[0];
+  return "All parts";
+}
+function visibleProducts(){
+  let list = PRODUCTS.slice();
+  const q = app.search.trim().toLowerCase();
+  if(q) list = list.filter(p => (p.name+" "+p.id+" "+p.brand+" "+p.cat).toLowerCase().includes(q));
+  if(app.filters.brand.length) list = list.filter(p => app.filters.brand.includes(p.brand));
+  if(app.filters.category.length) list = list.filter(p => app.filters.category.includes(p.cat));
+  if(app.filters.inStock) list = list.filter(p => p.stock>0);
+  const s = app.sort;
+  if(s==="price-asc") list.sort((a,b)=>a.price-b.price);
+  if(s==="price-desc") list.sort((a,b)=>b.price-a.price);
+  if(s==="name") list.sort((a,b)=>a.name.localeCompare(b.name));
+  if(s==="rating") list.sort((a,b)=>b.rating-a.rating);
+  return list;
+}
+function renderCatalog(){
+  const list = visibleProducts();
+  const brands = ["Lightnin","Plenty","Philadelphia"];
+  const brandFacets = brands.map(b=>{
+    const n = PRODUCTS.filter(p=>p.brand===b).length;
+    const on = app.filters.brand.includes(b);
+    return `<label class="chk"><input type="checkbox" data-facet="brand" value="${b}" ${on?"checked":""}> ${b} <span class="ct">${n}</span></label>`;
+  }).join("");
+  const catFacets = CATEGORIES.map(c=>{
+    const n = PRODUCTS.filter(p=>p.cat===c).length;
+    if(!n) return "";
+    const on = app.filters.category.includes(c);
+    return `<label class="chk"><input type="checkbox" data-facet="category" value="${c}" ${on?"checked":""}> ${c} <span class="ct">${n}</span></label>`;
+  }).join("");
+
+  const chips = [];
+  app.filters.brand.forEach(b=>chips.push(`<span class="chip">${b}<button onclick="removeFilter('brand','${b}')">✕</button></span>`));
+  app.filters.category.forEach(c=>chips.push(`<span class="chip">${c}<button onclick="removeFilter('category','${c}')">✕</button></span>`));
+  if(app.search) chips.push(`<span class="chip">“${app.search}”<button onclick="clearSearch()">✕</button></span>`);
+  if(app.filters.inStock) chips.push(`<span class="chip">In stock<button onclick="toggleInStock()">✕</button></span>`);
+
+  const cards = list.length ? list.map(cardHTML).join("") : `
+    <div class="noresults">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <b>No parts match that</b>
+      Try a different term or clear the filters.
+      <button onclick="resetAll()">Clear everything</button>
+    </div>`;
+
+  return `
+  <div class="commandbar">
+    <h1>Find the exact part, fast.</h1>
+    <p>Genuine spares for Lightnin, Plenty and Philadelphia mixers — search by part number or browse by brand and category.</p>
+    <div class="stats">
+      <div class="stat"><b>${PRODUCTS.length}</b><span>SKUs in stock</span></div>
+      <div class="stat"><b>3</b><span>OEM brands</span></div>
+      <div class="stat"><b>24h</b><span>dispatch</span></div>
+    </div>
+  </div>
+  <div class="catalog">
+    <aside class="facets ${app.facetsOpen?'show':''}" id="facets">
+      <div class="facet"><h4>Brand</h4>${brandFacets}</div>
+      <div class="facet"><h4>Category</h4>${catFacets}</div>
+      <div class="facet"><h4>Availability</h4>
+        <label class="chk"><input type="checkbox" data-facet="instock" ${app.filters.inStock?"checked":""}> In stock only</label>
+      </div>
+      <div class="facet"><span class="clearf" onclick="resetAll()">Reset all filters</span></div>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <button class="menutoggle" onclick="app.facetsOpen=!app.facetsOpen;render()">☰ Filters</button>
+        <span class="count"><b>${list.length}</b> ${list.length===1?"part":"parts"}</span>
+        <div class="active-chips">${chips.join("")}</div>
+        <div class="sortsel">Sort
+          <select onchange="setSort(this.value)">
+            <option value="featured" ${app.sort==="featured"?"selected":""}>Featured</option>
+            <option value="price-asc" ${app.sort==="price-asc"?"selected":""}>Price: low to high</option>
+            <option value="price-desc" ${app.sort==="price-desc"?"selected":""}>Price: high to low</option>
+            <option value="rating" ${app.sort==="rating"?"selected":""}>Top rated</option>
+            <option value="name" ${app.sort==="name"?"selected":""}>Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid">${cards}</div>
+    </div>
+  </div>`;
+}
+function cardHTML(p){
+  const st = stockState(p);
+  return `
+  <div class="pcard" onclick="navigate('product','${p.id}')">
+    <div class="pthumb"><span class="btag">${p.brand}</span>${ICONS[p.icon]}</div>
+    <div class="pbody">
+      <div class="psku">${p.id}</div>
+      <div class="pname">${p.name}</div>
+      <div class="pmeta">${p.cat} · ${BUSINESS_UNIT[p.brand]}</div>
+      <div class="pstock ${st}"><span class="d"></span>${stockLabel(p)}</div>
+      <div class="pfoot">
+        <div class="pprice">${money(p.price)} <small>ex VAT</small></div>
+        <button class="addmini" ${p.stock===0?"disabled":""} onclick="event.stopPropagation();addToCart('${p.id}',1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Product ---------- */
+function renderProduct(){
+  const p = prod(app.productId);
+  const st = stockState(p);
+  const stars = "★".repeat(Math.round(p.rating)) + "☆".repeat(5-Math.round(p.rating));
+  const specRows = Object.entries(p.specs).map(([k,v])=>`<div class="specrow"><span class="sk">${k}</span><span class="sv">${v}</span></div>`).join("");
+  return `
+  <div class="crumb"><a onclick="navigate('catalog')">Catalog</a> / <a onclick="filterByCategory('${p.cat}')">${p.cat}</a> / ${p.name}</div>
+  <div class="pd">
+    <div class="pd-media"><span class="btag">${p.brand}</span>${ICONS[p.icon]}</div>
+    <div class="pd-info">
+      <h1>${p.name}</h1>
+      <div class="pd-sub">
+        <span class="mono">${p.id}</span>
+        <span class="rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 8.9l6.8-.6z"/></svg>${p.rating}<span>(${p.reviews})</span></span>
+        <span>${BUSINESS_UNIT[p.brand]}</span>
+      </div>
+      <div class="pd-price">${money(p.price)} <small>ex VAT</small></div>
+      <p class="pd-blurb">${p.blurb}</p>
+      <div class="buybox">
+        <div class="pstock ${st} stockline"><span class="d"></span>${stockLabel(p)}${p.stock>0?` · dispatched in 24h`:""}</div>
+        <div class="qtywrap">
+          <label>Quantity</label>
+          <div class="stepper">
+            <button onclick="stepQty(-1)" aria-label="Decrease">−</button>
+            <input id="qtyInput" type="text" value="${app.qty}" inputmode="numeric" onchange="setQty(this.value)">
+            <button onclick="stepQty(1)" aria-label="Increase">+</button>
+          </div>
+        </div>
+        <button class="btn-primary" ${p.stock===0?"disabled":""} onclick="addToCart('${p.id}', app.qty, true)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.2L21 8H7"/></svg>
+          ${p.stock===0?"Out of stock":"Add to cart"}
+        </button>
+      </div>
+      <div class="specs">
+        <h3>Specifications</h3>
+        ${specRows}
+      </div>
+    </div>
+  </div>`;
+}
+function stepQty(d){ app.qty = Math.max(1, app.qty + d); const el=$("#qtyInput"); if(el) el.value = app.qty; }
+function setQty(v){ const n = parseInt(v)||1; app.qty = Math.max(1, n); const el=$("#qtyInput"); if(el) el.value = app.qty; }
+
+/* ---------- Checkout ---------- */
+function renderCheckout(){
+  if(!app.cart.length){
+    return `<div class="noresults" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:60px 20px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.2L21 8H7"/></svg>
+      <b>Your cart is empty</b>Add a part before checking out.
+      <button onclick="navigate('catalog')">Browse the catalog</button></div>`;
+  }
+  const u = app.user || {};
+  const ship = app.delivery==="express" ? 24 : (cartSubtotal()>=750 ? 0 : 12);
+  const total = cartSubtotal() + ship;
+  const lines = app.cart.map(i=>{const p=prod(i.id);return `
+    <div class="co-line"><span class="ql">${i.qty}×</span><span class="nm">${p.name}<br><span class="mono" style="font-size:11px;color:var(--faint)">${p.id}</span></span><span class="pr">${money(p.price*i.qty)}</span></div>`;}).join("");
+
+  return `
+  <div class="crumb"><a onclick="navigate('catalog')">Catalog</a> / Checkout</div>
+  <h1 style="font-family:var(--fdisp);font-size:24px;font-weight:600;margin:0 0 20px">Checkout</h1>
+  <div class="checkout">
+    <div>
+      ${app.user ? "" : `<div class="login-nudge">🔐 Checking out as guest. <b onclick="openLogin()">Sign in</b> to save this order to your account.</div>`}
+      <div class="co-card">
+        <h3><span class="step-n">1</span> Contact &amp; delivery address</h3>
+        <p class="desc">Where should we ship these parts?</p>
+        <div class="field"><label>Email</label><input id="coEmail" type="email" value="${u.email||""}" placeholder="you@company.com"><div class="fe">Enter a valid email.</div></div>
+        <div class="frow">
+          <div class="field"><label>First name</label><input id="coFirst" value="${u.name?u.name.split(' ')[0]:''}" placeholder="Jordan"></div>
+          <div class="field"><label>Last name</label><input id="coLast" value="${u.name?(u.name.split(' ')[1]||''):''}" placeholder="Ellis"></div>
+        </div>
+        <div class="field"><label>Company</label><input id="coCompany" placeholder="Acme Process Ltd"></div>
+        <div class="field"><label>Address</label><input id="coAddr" placeholder="Unit 4, Kingsway Industrial Estate"><div class="fe">Enter an address.</div></div>
+        <div class="frow">
+          <div class="field"><label>City</label><input id="coCity" placeholder="Manchester"></div>
+          <div class="field"><label>Postcode</label><input id="coPost" placeholder="M17 1AB"></div>
+        </div>
+      </div>
+      <div class="co-card">
+        <h3><span class="step-n">2</span> Delivery method</h3>
+        <p class="desc">Freight is free over £750.</p>
+        <label class="delivery-opt ${app.delivery==='standard'?'sel':''}" onclick="setDelivery('standard')">
+          <input type="radio" name="del" ${app.delivery==='standard'?'checked':''}>
+          <div class="do-info"><b>Standard freight</b><span>3–5 working days</span></div>
+          <span class="do-price">${cartSubtotal()>=750?'Free':money(12)}</span>
+        </label>
+        <label class="delivery-opt ${app.delivery==='express'?'sel':''}" onclick="setDelivery('express')">
+          <input type="radio" name="del" ${app.delivery==='express'?'checked':''}>
+          <div class="do-info"><b>Express next-day</b><span>Order before 2pm</span></div>
+          <span class="do-price">${money(24)}</span>
+        </label>
+      </div>
+      <div class="co-card">
+        <h3><span class="step-n">3</span> Payment</h3>
+        <p class="desc">Demo only — no real card is charged.</p>
+        <div class="field"><label>Card number</label><input id="coCard" placeholder="4242 4242 4242 4242" inputmode="numeric"></div>
+        <div class="frow">
+          <div class="field"><label>Expiry</label><input placeholder="12 / 28"></div>
+          <div class="field"><label>CVC</label><input placeholder="123"></div>
+        </div>
+      </div>
+    </div>
+    <div class="co-summary">
+      <h3>Order summary</h3>
+      ${lines}
+      <div class="co-totals">
+        <div class="sumrow"><span>Subtotal</span><span class="mono">${money(cartSubtotal())}</span></div>
+        <div class="sumrow"><span>Freight</span><span class="mono">${ship===0?'Free':money(ship)}</span></div>
+        <div class="sumrow total"><span>Total <span style="font-weight:400;font-size:12px;color:var(--muted)">ex VAT</span></span><span class="mono">${money(total)}</span></div>
+      </div>
+      <button class="btn-primary" onclick="placeOrder()">Place order · ${money(total)}</button>
+    </div>
+  </div>`;
+}
+function setDelivery(m){ app.delivery=m; render(); }
+
+/* ---------- Confirmation ---------- */
+function renderConfirm(){
+  const o = app.order || {};
+  const lines = o.items ? o.items.map(i=>`<div class="r"><span class="k">${i.qty}× ${i.name}</span><span class="v">${money(i.price*i.qty)}</span></div>`).join("") : "";
+  return `
+  <div class="confirm">
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M5 12l4.5 4.5L19 7"/></svg></div>
+    <h1>Order confirmed</h1>
+    <p>Thanks${o.name?", "+o.name.split(' ')[0]:""} — a confirmation is on its way to ${o.email||"your email"}.</p>
+    <div class="ordbox">
+      <div class="r big"><span class="k">Order number</span><span class="v">${o.id||"—"}</span></div>
+      ${lines}
+      <div class="r"><span class="k">Freight</span><span class="v">${o.ship===0?"Free":money(o.ship||0)}</span></div>
+      <div class="r big"><span class="k">Total paid</span><span class="v">${money(o.total||0)}</span></div>
+    </div>
+    <button class="btn-primary" style="max-width:260px;margin:0 auto" onclick="navigate('catalog')">Continue shopping</button>
+  </div>`;
+}
+
+/* =====================================================================
+   ACTIONS  (each fires the correct GA4 event)
+   ===================================================================== */
+function addToCart(id, qty, fromDetail){
+  const p = prod(id);
+  if(p.stock===0) return;
+  qty = qty || 1;
+  const ex = app.cart.find(i=>i.id===id);
+  if(ex) ex.qty += qty; else app.cart.push({id, qty});
+  syncHeader();
+  pushEcom("add_to_cart", { currency:CUR, value:p.price*qty, items:[itemPayload(p, qty)] });
+  toast(`Added ${qty} × ${p.name}`);
+  if(fromDetail) openCart();
+}
+function changeCartQty(id, d){
+  const it = app.cart.find(i=>i.id===id); if(!it) return;
+  it.qty += d;
+  if(it.qty<=0){ removeFromCart(id, true); return; }
+  syncHeader(); renderCartDrawer();
+}
+function removeFromCart(id, silent){
+  const p = prod(id);
+  const it = app.cart.find(i=>i.id===id);
+  app.cart = app.cart.filter(i=>i.id!==id);
+  if(it) pushEcom("remove_from_cart", { currency:CUR, value:p.price*it.qty, items:[itemPayload(p, it.qty)] });
+  syncHeader(); renderCartDrawer();
+  if(app.view==="checkout") render();
+}
+
+/* ---------- Cart drawer ---------- */
+function openCart(){
+  renderCartDrawer();
+  $("#cartOverlay").classList.add("open");
+  $("#cartDrawer").classList.add("open");
+  if(app.cart.length) pushEcom("view_cart", { currency:CUR, value:cartSubtotal(), items: app.cart.map(i=>itemPayload(prod(i.id), i.qty)) });
+}
+function closeCart(){ $("#cartOverlay").classList.remove("open"); $("#cartDrawer").classList.remove("open"); }
+function renderCartDrawer(){
+  const body = $("#cartBody"), foot = $("#cartFoot");
+  if(!app.cart.length){
+    body.innerHTML = `<div class="drawer-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 5h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.2L21 8H7"/></svg><div>Your cart is empty.</div></div>`;
+    foot.style.display = "none"; return;
+  }
+  body.innerHTML = app.cart.map(i=>{const p=prod(i.id);return `
+    <div class="citem">
+      <div class="cthumb">${ICONS[p.icon]}</div>
+      <div class="cinfo">
+        <b>${p.name}</b>
+        <span class="csku">${p.id}</span> · <span class="cbrand">${p.brand}</span>
+        <div class="miniqty">
+          <button onclick="changeCartQty('${p.id}',-1)">−</button><span>${i.qty}</span><button onclick="changeCartQty('${p.id}',1)">+</button>
+        </div>
+      </div>
+      <div class="cright">
+        <span class="cprice">${money(p.price*i.qty)}</span>
+        <button class="crm" onclick="removeFromCart('${p.id}')">Remove</button>
+      </div>
+    </div>`;}).join("");
+  $("#cartSubtotal").textContent = money(cartSubtotal());
+  $("#cartTotal").textContent = money(cartSubtotal());
+  foot.style.display = "block";
+}
+function goCheckout(){ closeCart(); navigate("checkout"); }
+
+/* ---------- Place order ---------- */
+function placeOrder(){
+  const email = ($("#coEmail")||{}).value || (app.user&&app.user.email) || "";
+  const addr = ($("#coAddr")||{}).value || "";
+  let ok = true;
+  const emailField = $("#coEmail")?.closest(".field");
+  const addrField = $("#coAddr")?.closest(".field");
+  [emailField, addrField].forEach(f=>f&&f.classList.remove("showerr"));
+  if(!email.includes("@")){ emailField&&emailField.classList.add("showerr"); $("#coEmail")&&$("#coEmail").classList.add("err"); ok=false; }
+  if(!addr.trim()){ addrField&&addrField.classList.add("showerr"); $("#coAddr")&&$("#coAddr").classList.add("err"); ok=false; }
+  if(!ok){ toast("Please complete the highlighted fields"); return; }
+
+  const ship = app.delivery==="express" ? 24 : (cartSubtotal()>=750 ? 0 : 12);
+  const total = cartSubtotal() + ship;
+  const first = ($("#coFirst")||{}).value || (app.user&&app.user.name.split(" ")[0]) || "";
+  const last = ($("#coLast")||{}).value || "";
+  const orderId = "MP-" + Math.floor(100000 + Math.random()*900000);
+  const items = app.cart.map(i=>{const p=prod(i.id);return {id:p.id,name:p.name,brand:p.brand,cat:p.cat,price:p.price,qty:i.qty};});
+
+  // GA4 purchase — fires once, on the confirmation, with a unique transaction_id
+  pushEcom("purchase", {
+    transaction_id: orderId,
+    currency: CUR,
+    value: total,
+    shipping: ship,
+    items: items.map(i=>itemPayload(prod(i.id), i.qty))
+  });
+
+  app.order = { id:orderId, email, name:(first+" "+last).trim(), items, ship, total };
+  app.cart = [];
+  navigate("confirm");
+}
+
+/* =====================================================================
+   SEARCH / FILTERS
+   ===================================================================== */
+function submitSearch(){
+  const q = $("#searchInput").value.trim();
+  app.search = q;
+  if(app.view!=="catalog") app.view="catalog";
+  if(q) pushEvent("search", { search_term:q });
+  render();
+}
+function clearSearch(){ app.search=""; $("#searchInput").value=""; render(); }
+function setSort(v){ app.sort=v; render(); }
+function toggleInStock(){ app.filters.inStock=!app.filters.inStock; render(); }
+function removeFilter(type,val){ app.filters[type]=app.filters[type].filter(x=>x!==val); render(); }
+function filterByCategory(cat){ app.search=""; $("#searchInput").value=""; app.filters={brand:[],category:[cat],inStock:false}; navigate("catalog"); }
+function resetAll(){ app.search=""; $("#searchInput").value=""; app.filters={brand:[],category:[],inStock:false}; app.sort="featured"; render(); }
+
+function bindDynamic(){
+  document.querySelectorAll('[data-facet]').forEach(el=>{
+    el.addEventListener("change", e=>{
+      const f = el.dataset.facet;
+      if(f==="instock"){ app.filters.inStock = el.checked; }
+      else{
+        if(el.checked) app.filters[f].push(el.value);
+        else app.filters[f] = app.filters[f].filter(x=>x!==el.value);
+      }
+      render();
+    });
+  });
+}
+
+/* =====================================================================
+   ACCOUNT / LOGIN
+   ===================================================================== */
+function accountClick(){ if(app.user) logout(); else openLogin(); }
+function openLogin(){ $("#loginModal").classList.add("open"); setTimeout(()=>$("#liEmail").focus(),150); }
+function closeLogin(){ $("#loginModal").classList.remove("open"); }
+function toggleLoginMode(){
+  app.loginMode = app.loginMode==="signin" ? "signup" : "signin";
+  const su = app.loginMode==="signup";
+  $("#loginTitle").textContent = su ? "Create a trade account" : "Sign in";
+  $("#loginSub").textContent = su ? "Set up an account to track orders and save carts." : "Access your trade account, orders and saved carts.";
+  $("#fldName").style.display = su ? "block" : "none";
+  $("#loginSubmit").textContent = su ? "Create account" : "Sign in";
+  $("#loginSwitch").innerHTML = su ? `Already have an account? <b onclick="toggleLoginMode()">Sign in</b>` : `New here? <b onclick="toggleLoginMode()">Create a trade account</b>`;
+}
+function doLogin(){
+  const email = $("#liEmail").value.trim();
+  const field = $("#liEmail").closest(".field");
+  if(!email.includes("@")){ field.classList.add("showerr"); $("#liEmail").classList.add("err"); return; }
+  field.classList.remove("showerr");
+  const su = app.loginMode==="signup";
+  const name = su ? ($("#liName").value.trim() || "New Customer") : deriveName(email);
+  // stable id from email — this is your backoffice customer id in real life
+  const uid = "CUST-" + Math.abs(hashCode(email)).toString().slice(0,6);
+  app.user = { name, email, id:uid };
+
+  setUserId(uid);                                   // GA4 identity stitching
+  pushEvent(su ? "sign_up" : "login", { method:"email" });
+
+  closeLogin(); syncHeader();
+  if(app.view==="checkout") render();
+  toast(`Signed in as ${name}`);
+}
+function logout(){ app.user=null; setUserId(null); pushEvent("logout"); syncHeader(); toast("Signed out"); if(app.view==="checkout") render(); }
+function deriveName(email){ const p=email.split("@")[0].replace(/[._]/g," "); return p.split(" ").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ")||"Customer"; }
+function hashCode(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h<<5)-h+s.charCodeAt(i); h|=0; } return h; }
+
+/* =====================================================================
+   MISC
+   ===================================================================== */
+function toast(msg){
+  const t=$("#toast");
+  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4.5 4.5L19 7"/></svg>${msg}`;
+  t.classList.add("show");
+  clearTimeout(t._to); t._to=setTimeout(()=>t.classList.remove("show"),2100);
+}
+document.addEventListener("keydown", e=>{
+  if(e.key==="Enter" && document.activeElement===$("#searchInput")) submitSearch();
+  if(e.key==="Escape"){ closeCart(); closeLogin(); $("#dlPanel").classList.remove("open"); }
+});
+
+// category strip
+$("#catStrip").innerHTML = `<a class="all" onclick="resetAll()">All parts</a>` +
+  CATEGORIES.filter(c=>PRODUCTS.some(p=>p.cat===c)).map(c=>`<a onclick="filterByCategory('${c}')">${c}</a>`).join("");
+
+// boot
+render();
+</script>
+
+<script>
+/* =====================================================================
+   MixParts Supply — Exploded assembly view
+   ---------------------------------------------------------------------
+   Self-contained module, inlined below the storefront script. It wraps
+   window.render() and adds an "assembly" view; nothing in the storefront
+   code above was changed. To split it back out, cut everything between
+   these two script tags into exploded-view.js and load it with a normal
+   src attribute.
+
+   Geometry is generated procedurally from primitives, so no GLB/CAD
+   assets are required. Swapping in real models later means replacing
+   BUILDERS — the part mapping, UI and analytics stay as they are.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var THREE_CDN = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+
+  /* ===================================================================
+     1. THE PART MAP  —  the actual product of this feature
+     -------------------------------------------------------------------
+     Each entry ties a piece of geometry to a part number in PRODUCTS.
+     `partId` must match a PRODUCTS id or the part is skipped.
+
+       callout  callout number shown in the model and the parts list
+       build    which geometry builder to use
+       pos      resting position  [x,y,z]  (1 unit ~ 250 mm)
+       explode  vector the part travels along when exploded
+       spread   children also fly outward from the axis (sets of parts)
+       note     where it sits in the machine, in the fitter's words
+     =================================================================== */
+  var ASSEMBLIES = [
+    {
+      id: "LTX-500",
+      name: "Lightnin LTX-500",
+      type: "Top-entry mixer",
+      brand: "Lightnin",
+      blurb:
+        "Vertical top-entry agitator on a 2.4 m vessel. Eleven serviceable items, from the drive stack down to the bottom steady bearing.",
+      vessel: { r: 2.1, h: 4.4, y: -1.1 },
+      parts: [
+        { partId: "PLN-6600", callout: 1,  build: "motor",    pos: [0, 4.15, 0],  explode: [0, 3.2, 0],   note: "Sits on top of the gear drive" },
+        { partId: "LTN-3310", callout: 2,  build: "gearbox",  pos: [0, 3.05, 0],  explode: [0, 2.2, 0],   note: "Between motor and coupling" },
+        { partId: "LTN-9901", callout: 3,  build: "sealkit",  pos: [0, 2.42, 0],  explode: [0, 1.55, 0],  note: "Inside the gearbox output housing" },
+        { partId: "LTN-2201", callout: 4,  build: "coupling", pos: [0, 2.05, 0],  explode: [0, 1.05, 0],  note: "Joins gearbox output to shaft" },
+        { partId: "PHL-7701", callout: 5,  build: "seal",     pos: [0, 1.5, 0],   explode: [0, 0.6, 0],   note: "At the vessel entry point" },
+        { partId: "LTN-1102", callout: 6,  build: "shaft",    pos: [0, -0.55, 0], explode: [0, -0.15, 0], note: "Runs the full depth of the vessel" },
+        { partId: "PLN-4405", callout: 7,  build: "impeller", pos: [0, -0.5, 0],  explode: [0, -0.9, 0],  note: "Upper stage — blending duty",  opts: { r: 1.05, blades: 3, pitch: 0.42 } },
+        { partId: "PHL-8801", callout: 8,  build: "bolts",    pos: [0, -0.5, 0],  explode: [0, -1.7, 0],  note: "Retains the upper impeller blades", spread: 0.9 },
+        { partId: "PLN-4420", callout: 9,  build: "impeller", pos: [0, -2.0, 0],  explode: [0, -2.6, 0],  note: "Lower stage — solids suspension", opts: { r: 1.2, blades: 3, pitch: 0.6, wide: true } },
+        { partId: "PLN-5501", callout: 10, build: "bearing",  pos: [0, -2.85, 0], explode: [0, -3.6, 0],  note: "Bottom of the shaft, foot-mounted" },
+        { partId: "PHL-2205", callout: 11, build: "baffles",  pos: [0, -0.9, 0],  explode: [0, 0, 0],     note: "Four wall plates, equally spaced", spread: 1.5 }
+      ]
+    },
+    {
+      id: "PSE-220",
+      name: "Plenty PSE-220",
+      type: "Side-entry mixer",
+      brand: "Plenty",
+      blurb:
+        "Horizontal side-entry unit for storage tanks. Six serviceable items — the cartridge seal is the wear point to watch.",
+      vessel: null,
+      horizontal: true,
+      parts: [
+        { partId: "PLN-6600", callout: 1, build: "motor",     pos: [0, 3.0, 0],   explode: [0, 2.6, 0],   note: "Flange-mounted at the tank wall" },
+        { partId: "LTN-2201", callout: 2, build: "coupling",  pos: [0, 1.95, 0],  explode: [0, 1.5, 0],   note: "Motor to shaft" },
+        { partId: "PHL-7710", callout: 3, build: "cartridge", pos: [0, 1.25, 0],  explode: [0, 0.75, 0],  note: "At the tank penetration" },
+        { partId: "LTN-1102", callout: 4, build: "shaft",     pos: [0, -0.35, 0], explode: [0, -0.1, 0],  opts: { len: 3.0 }, note: "Overhung into the tank" },
+        { partId: "PLN-4420", callout: 5, build: "impeller",  pos: [0, -1.55, 0], explode: [0, -1.5, 0],  note: "Single stage, close to the wall", opts: { r: 1.1, blades: 3, pitch: 0.55 } },
+        { partId: "PLN-5501", callout: 6, build: "bearing",   pos: [0, -2.15, 0], explode: [0, -2.6, 0],  note: "Outboard steady support" }
+      ]
+    }
+  ];
+
+  /* ===================================================================
+     2. STYLES
+     =================================================================== */
+  var CSS = [
+    ".xv{display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:start}",
+    "@media(max-width:960px){.xv{grid-template-columns:1fr}}",
+
+    ".xv-stage{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;",
+      "background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:24px 24px}",
+    ".xv-canvas{display:block;width:100%;height:520px;cursor:grab;touch-action:none}",
+    ".xv-canvas.drag{cursor:grabbing}",
+    "@media(max-width:620px){.xv-canvas{height:380px}}",
+
+    ".xv-head{position:absolute;top:0;left:0;right:0;padding:16px 18px;display:flex;align-items:flex-start;gap:14px;pointer-events:none}",
+    ".xv-head h1{font-family:var(--fdisp);font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.2}",
+    ".xv-head .xv-type{font-family:var(--fmono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:3px}",
+    ".xv-switch{margin-left:auto;display:flex;gap:4px;pointer-events:auto;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:3px}",
+    ".xv-switch button{font-family:var(--fmono);font-size:11px;font-weight:500;color:var(--muted);padding:6px 10px;border-radius:6px;transition:.15s}",
+    ".xv-switch button:hover{color:var(--ink)}",
+    ".xv-switch button.on{background:var(--slate);color:#fff}",
+
+    /* callout chips floating over the model */
+    ".xv-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}",
+    ".xv-lab{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:7px;",
+      "background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:3px 10px 3px 3px;box-shadow:var(--sh-sm);white-space:nowrap;",
+      "opacity:0;transition:opacity .18s,border-color .15s;font-size:12px}",
+    ".xv-lab.vis{opacity:1}",
+    ".xv-lab .n{width:19px;height:19px;border-radius:50%;background:var(--slate);color:#fff;font-family:var(--fmono);font-size:10px;",
+      "display:flex;align-items:center;justify-content:center;flex-shrink:0}",
+    ".xv-lab .pn{font-family:var(--fmono);font-size:11px;color:var(--muted)}",
+    ".xv-lab:hover,.xv-lab.hot{border-color:var(--amber);box-shadow:0 4px 14px -4px rgba(19,38,49,.3)}",
+    ".xv-lab:hover .n,.xv-lab.hot .n{background:var(--amber);color:#231800}",
+    ".xv-lab.oos{border-style:dashed}",
+
+    /* bottom control rail */
+    ".xv-rail{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:13px 18px;",
+      "background:linear-gradient(transparent,rgba(245,247,249,.94) 34%);}",
+    ".xv-rail label{font-family:var(--fmono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex-shrink:0}",
+    ".xv-slider{flex:1;max-width:260px;-webkit-appearance:none;appearance:none;height:4px;border-radius:3px;background:var(--line);outline:none}",
+    ".xv-slider::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--amber);border:2px solid #fff;box-shadow:var(--sh-sm);cursor:pointer}",
+    ".xv-slider::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--amber);border:2px solid #fff;cursor:pointer}",
+    ".xv-rail .xv-tools{margin-left:auto;display:flex;gap:6px}",
+    ".xv-rail .xv-tools button{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 11px;transition:.15s}",
+    ".xv-rail .xv-tools button:hover{border-color:#cfd8df;color:var(--ink)}",
+    ".xv-hint{position:absolute;bottom:56px;left:18px;font-size:11.5px;color:var(--faint);pointer-events:none;transition:opacity .3s}",
+
+    /* parts list */
+    ".xv-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:sticky;top:132px}",
+    ".xv-panel h2{font-family:var(--fdisp);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-2);",
+      "margin:0;padding:14px 16px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:8px}",
+    ".xv-panel h2 span{margin-left:auto;font-family:var(--fmono);font-size:11px;color:var(--faint);letter-spacing:0;text-transform:none}",
+    ".xv-list{max-height:462px;overflow-y:auto}",
+    ".xv-row{display:flex;gap:11px;padding:11px 16px;border-bottom:1px solid var(--line-2);cursor:pointer;transition:background .12s;align-items:flex-start}",
+    ".xv-row:last-child{border-bottom:none}",
+    ".xv-row:hover,.xv-row.hot{background:var(--amber-soft)}",
+    ".xv-row .n{width:21px;height:21px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--ink-2);",
+      "font-family:var(--fmono);font-size:10.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}",
+    ".xv-row.hot .n{background:var(--amber);border-color:var(--amber);color:#231800}",
+    ".xv-row .m{flex:1;min-width:0}",
+    ".xv-row .m b{display:block;font-size:13.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em}",
+    ".xv-row .m .pn{font-family:var(--fmono);font-size:10.5px;color:var(--faint)}",
+    ".xv-row .m .nt{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}",
+    ".xv-row .r{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}",
+    ".xv-row .r .pr{font-family:var(--fmono);font-size:13px;font-weight:600}",
+    ".xv-row .add{background:var(--slate);color:#fff;border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:600;transition:.15s}",
+    ".xv-row .add:hover{background:var(--slate-2)}",
+    ".xv-row .add:disabled{background:var(--line);color:var(--faint);cursor:not-allowed}",
+    ".xv-dot{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:500}",
+    ".xv-dot i{width:6px;height:6px;border-radius:50%;display:block}",
+
+    ".xv-foot{padding:12px 16px;background:var(--paper);border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.5}",
+
+    /* entry points elsewhere in the store */
+    ".xv-promo{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;",
+      "padding:15px 18px;margin-bottom:18px;cursor:pointer;transition:.16s}",
+    ".xv-promo:hover{border-color:#cfd8df;box-shadow:var(--sh)}",
+    ".xv-promo .ic{width:44px;height:44px;border-radius:10px;background:var(--slate);display:flex;align-items:center;justify-content:center;flex-shrink:0}",
+    ".xv-promo .ic svg{width:26px;height:26px}",
+    ".xv-promo b{display:block;font-size:14.5px;letter-spacing:-.01em}",
+    ".xv-promo span{font-size:12.5px;color:var(--muted)}",
+    ".xv-promo .go{margin-left:auto;font-size:13px;font-weight:600;color:var(--slate-3);flex-shrink:0}",
+
+    ".xv-fits{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:16px}",
+    ".xv-fits h3{font-family:var(--fdisp);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-2);margin:0 0 10px}",
+    ".xv-fits a{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13.5px;cursor:pointer;text-decoration:none}",
+    ".xv-fits a:hover b{text-decoration:underline}",
+    ".xv-fits a .cn{font-family:var(--fmono);font-size:10.5px;color:var(--faint);margin-left:auto}",
+
+    /* fallback when WebGL is unavailable */
+    ".xv-fallback{padding:34px 24px;text-align:center;color:var(--muted)}",
+    ".xv-fallback b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px;font-family:var(--fdisp)}"
+  ].join("");
+
+  function injectCSS() {
+    if (document.getElementById("xv-css")) return;
+    var s = document.createElement("style");
+    s.id = "xv-css";
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  /* ===================================================================
+     3. GEOMETRY BUILDERS
+     -------------------------------------------------------------------
+     Each returns a THREE.Group. Replace a builder with a loaded GLB
+     node and everything downstream keeps working.
+     =================================================================== */
+  var T = null; // THREE, once loaded
+
+  var TONE = {
+    motor:     0x4d5c68,
+    gearbox:   0x5a6a76,
+    coupling:  0x7b8894,
+    sealkit:   0x4f5459,
+    seal:      0x4f5459,
+    cartridge: 0x596570,
+    shaft:     0xa9b5be,
+    impeller:  0x93a1ac,
+    bolts:     0x9aa6b1,
+    bearing:   0x7f8c97,
+    baffles:   0xa9b5be
+  };
+
+  function mat(hex) {
+    return new T.MeshStandardMaterial({ color: hex, metalness: 0.55, roughness: 0.5 });
+  }
+  function box(m, w, h, d) { return new T.Mesh(new T.BoxGeometry(w, h, d), m); }
+  function cyl(m, r1, r2, h, seg) { return new T.Mesh(new T.CylinderGeometry(r1, r2, h, seg || 28), m); }
+  function torus(m, r, tube) { return new T.Mesh(new T.TorusGeometry(r, tube, 10, 32), m); }
+  function flat(mesh) { mesh.rotation.x = Math.PI / 2; return mesh; }
+
+  var BUILDERS = {
+    motor: function (m) {
+      var g = new T.Group(), i;
+      g.add(cyl(m, 0.5, 0.5, 0.95));
+      var dark = mat(0x39454f);
+      var a = cyl(dark, 0.4, 0.4, 0.14); a.position.y = 0.53; g.add(a);
+      var b = cyl(dark, 0.4, 0.4, 0.14); b.position.y = -0.53; g.add(b);
+      for (i = 0; i < 12; i++) {
+        var fin = box(m, 0.05, 0.86, 0.14);
+        var th = (i / 12) * Math.PI * 2;
+        fin.position.set(Math.cos(th) * 0.52, 0, Math.sin(th) * 0.52);
+        fin.rotation.y = -th;
+        g.add(fin);
+      }
+      var tb = box(dark, 0.3, 0.26, 0.34); tb.position.set(0.6, 0.08, 0); g.add(tb);
+      var fl = cyl(m, 0.62, 0.62, 0.09); fl.position.y = -0.64; g.add(fl);
+      return g;
+    },
+
+    gearbox: function (m) {
+      var g = new T.Group();
+      g.add(box(m, 0.92, 0.78, 0.86));
+      var top = cyl(m, 0.32, 0.32, 0.2); top.position.y = 0.46; g.add(top);
+      var bot = cyl(m, 0.44, 0.44, 0.16); bot.position.y = -0.44; g.add(bot);
+      for (var i = 0; i < 3; i++) {
+        var rib = box(m, 0.06, 0.6, 0.9);
+        rib.position.x = -0.3 + i * 0.3;
+        rib.position.y = 0.05;
+        g.add(rib);
+      }
+      var vent = cyl(mat(0x39454f), 0.07, 0.07, 0.16); vent.position.set(0.3, 0.46, 0.28); g.add(vent);
+      return g;
+    },
+
+    sealkit: function (m) {
+      var g = new T.Group(), i;
+      for (i = 0; i < 3; i++) {
+        var t = flat(torus(m, 0.27, 0.045));
+        t.position.y = (i - 1) * 0.1;
+        g.add(t);
+      }
+      for (i = 0; i < 2; i++) {
+        var s = flat(torus(m, 0.17, 0.03));
+        s.position.y = -0.05 + i * 0.1;
+        g.add(s);
+      }
+      return g;
+    },
+
+    coupling: function (m) {
+      var g = new T.Group(), i;
+      var h1 = cyl(m, 0.27, 0.27, 0.26); h1.position.y = 0.19; g.add(h1);
+      var h2 = cyl(m, 0.27, 0.27, 0.26); h2.position.y = -0.19; g.add(h2);
+      var spider = mat(0xc98a2b);
+      g.add(flat(torus(spider, 0.2, 0.075)));
+      for (i = 0; i < 4; i++) {
+        var jaw = box(spider, 0.09, 0.2, 0.22);
+        var th = (i / 4) * Math.PI * 2;
+        jaw.position.set(Math.cos(th) * 0.18, 0, Math.sin(th) * 0.18);
+        jaw.rotation.y = -th;
+        g.add(jaw);
+      }
+      return g;
+    },
+
+    seal: function (m) {
+      var g = new T.Group(), i;
+      g.add(cyl(m, 0.33, 0.33, 0.22));
+      g.add(flat(torus(mat(0x2f383f), 0.24, 0.05)));
+      var fl = cyl(m, 0.45, 0.45, 0.06); fl.position.y = -0.13; g.add(fl);
+      for (i = 0; i < 4; i++) {
+        var st = cyl(mat(0x39454f), 0.035, 0.035, 0.3, 10);
+        var th = (i / 4) * Math.PI * 2 + 0.4;
+        st.position.set(Math.cos(th) * 0.38, -0.02, Math.sin(th) * 0.38);
+        g.add(st);
+      }
+      return g;
+    },
+
+    cartridge: function (m) {
+      var g = new T.Group(), i;
+      g.add(cyl(m, 0.35, 0.35, 0.46));
+      var t = cyl(m, 0.48, 0.48, 0.07); t.position.y = 0.26; g.add(t);
+      var b = cyl(m, 0.48, 0.48, 0.07); b.position.y = -0.26; g.add(b);
+      g.add(flat(torus(mat(0x2f383f), 0.3, 0.04)));
+      for (i = 0; i < 4; i++) {
+        var st = cyl(mat(0x39454f), 0.035, 0.035, 0.62, 10);
+        var th = (i / 4) * Math.PI * 2 + 0.78;
+        st.position.set(Math.cos(th) * 0.41, 0, Math.sin(th) * 0.41);
+        g.add(st);
+      }
+      return g;
+    },
+
+    shaft: function (m, o) {
+      var g = new T.Group();
+      var len = (o && o.len) || 4.3;
+      g.add(cyl(m, 0.085, 0.085, len, 20));
+      var key = box(mat(0x8a97a1), 0.05, 0.3, 0.11);
+      key.position.set(0.06, len / 2 - 0.3, 0);
+      g.add(key);
+      var collar = cyl(m, 0.12, 0.12, 0.12, 20);
+      collar.position.y = len / 2 - 0.9;
+      g.add(collar);
+      return g;
+    },
+
+    impeller: function (m, o) {
+      o = o || {};
+      var g = new T.Group();
+      var r = o.r || 1.05, n = o.blades || 3, pitch = o.pitch || 0.42;
+      g.add(cyl(m, 0.19, 0.19, 0.32, 20));
+      g.add(cyl(m, 0.26, 0.26, 0.1, 20));
+      for (var i = 0; i < n; i++) {
+        var pivot = new T.Object3D();
+        pivot.rotation.y = (i / n) * Math.PI * 2;
+        var blade = box(m, r * 0.82, 0.035, o.wide ? 0.5 : 0.34);
+        blade.position.x = r * 0.55;
+        blade.rotation.z = pitch;
+        pivot.add(blade);
+        var arm = box(m, 0.22, 0.07, 0.14);
+        arm.position.x = 0.22;
+        pivot.add(arm);
+        g.add(pivot);
+      }
+      return g;
+    },
+
+    bolts: function (m) {
+      var g = new T.Group();
+      for (var i = 0; i < 6; i++) {
+        var set = new T.Group();
+        var th = (i / 6) * Math.PI * 2;
+        var shank = cyl(m, 0.035, 0.035, 0.2, 8);
+        set.add(shank);
+        var head = cyl(mat(0x7d8a95), 0.07, 0.07, 0.06, 6);
+        head.position.y = 0.13;
+        set.add(head);
+        var nut = cyl(mat(0x7d8a95), 0.06, 0.06, 0.05, 6);
+        nut.position.y = -0.12;
+        set.add(nut);
+        set.position.set(Math.cos(th) * 0.3, 0, Math.sin(th) * 0.3);
+        g.add(set);
+      }
+      return g;
+    },
+
+    bearing: function (m) {
+      var g = new T.Group(), i;
+      g.add(flat(torus(m, 0.28, 0.1)));
+      g.add(cyl(mat(0x35404a), 0.17, 0.17, 0.3, 20));
+      for (i = 0; i < 3; i++) {
+        var th = (i / 3) * Math.PI * 2;
+        var leg = box(m, 0.5, 0.06, 0.11);
+        leg.position.set(Math.cos(th) * 0.42, -0.22, Math.sin(th) * 0.42);
+        leg.rotation.y = -th;
+        leg.rotation.z = 0.42;
+        g.add(leg);
+      }
+      var base = flat(torus(m, 0.56, 0.045));
+      base.position.y = -0.36;
+      g.add(base);
+      return g;
+    },
+
+    baffles: function (m) {
+      var g = new T.Group();
+      for (var i = 0; i < 4; i++) {
+        var th = (i / 4) * Math.PI * 2 + Math.PI / 4;
+        var plate = box(m, 0.055, 2.7, 0.34);
+        plate.position.set(Math.cos(th) * 1.82, 0, Math.sin(th) * 1.82);
+        plate.rotation.y = -th;
+        g.add(plate);
+      }
+      return g;
+    }
+  };
+
+  /* ===================================================================
+     4. THE VIEWER
+     =================================================================== */
+  var threePromise = null;
+  function ensureThree() {
+    if (window.THREE) { T = window.THREE; return Promise.resolve(true); }
+    if (threePromise) return threePromise;
+    threePromise = new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = THREE_CDN;
+      s.onload = function () { T = window.THREE; resolve(!!T); };
+      s.onerror = function () { resolve(false); };
+      document.head.appendChild(s);
+    });
+    return threePromise;
+  }
+
+  function hasWebGL() {
+    try {
+      var c = document.createElement("canvas");
+      return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
+    } catch (e) { return false; }
+  }
+
+  function Viewer(canvas, assembly, hooks) {
+    this.canvas = canvas;
+    this.assembly = assembly;
+    this.hooks = hooks || {};
+    this.parts = [];
+    this.explode = 0;
+    this.explodeTarget = 0;
+    this.hoverId = null;
+    this.alive = true;
+
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    this.reduce = !!reduce;
+
+    this.scene = new T.Scene();
+    this.camera = new T.PerspectiveCamera(38, 1, 0.1, 200);
+    this.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setClearColor(0x000000, 0);
+
+    this.scene.add(new T.HemisphereLight(0xffffff, 0x8496a4, 0.85));
+    var key = new T.DirectionalLight(0xffffff, 0.6); key.position.set(5, 8, 6); this.scene.add(key);
+    var fill = new T.DirectionalLight(0xffffff, 0.28); fill.position.set(-6, 2, -5); this.scene.add(fill);
+
+    this.root = new T.Group();
+    if (assembly.horizontal) this.root.rotation.z = -Math.PI / 2;
+    this.scene.add(this.root);
+
+    this.buildVessel();
+    this.buildParts();
+
+    // orbit state
+    this.theta = assembly.horizontal ? 0.5 : 0.62;
+    this.phi = 1.35;
+    this.radius = assembly.horizontal ? 9.4 : 10.2;
+    this.homeRadius = this.radius;
+    this.target = new T.Vector3(0, assembly.horizontal ? 0 : 0.1, 0);
+
+    this.raycaster = new T.Raycaster();
+    this.pointer = new T.Vector2(-2, -2);
+
+    this.bindInput();
+    this.resize();
+    this.loop = this.loop.bind(this);
+    requestAnimationFrame(this.loop);
+  }
+
+  Viewer.prototype.buildVessel = function () {
+    var v = this.assembly.vessel;
+    if (!v) return;
+    var geo = new T.CylinderGeometry(v.r, v.r, v.h, 44, 1, true);
+    var skin = new T.Mesh(geo, new T.MeshBasicMaterial({
+      color: 0x9fb0bc, transparent: true, opacity: 0.07, side: T.DoubleSide, depthWrite: false
+    }));
+    skin.position.y = v.y;
+    var edges = new T.LineSegments(
+      new T.EdgesGeometry(geo),
+      new T.LineBasicMaterial({ color: 0xb8c4cd, transparent: true, opacity: 0.85 })
+    );
+    edges.position.y = v.y;
+    skin.raycast = function () {};   // context only — never intercepts a click
+    edges.raycast = function () {};
+    this.vessel = new T.Group();
+    this.vessel.add(skin);
+    this.vessel.add(edges);
+    this.root.add(this.vessel);
+  };
+
+  Viewer.prototype.buildParts = function () {
+    var self = this;
+    this.assembly.parts.forEach(function (def, i) {
+      var p = findPart(def.partId);
+      if (!p) return; // part number not in the catalog — skip rather than guess
+
+      var material = mat(TONE[def.build] || 0x8c99a4);
+      var group = BUILDERS[def.build](material, def.opts);
+      group.position.set(def.pos[0], def.pos[1], def.pos[2]);
+      group.userData.partId = def.partId;
+
+      var mats = [];
+      group.traverse(function (o) {
+        if (o.material && mats.indexOf(o.material) === -1) mats.push(o.material);
+      });
+      mats.forEach(function (m) { m.userData = { emissive: m.emissive.getHex() }; });
+
+      var childBase = [];
+      if (def.spread) {
+        group.children.forEach(function (c) { childBase.push(c.position.clone()); });
+      }
+
+      self.root.add(group);
+      self.parts.push({
+        def: def, product: p, group: group, mats: mats, index: i,
+        base: group.position.clone(), childBase: childBase
+      });
+    });
+  };
+
+  Viewer.prototype.applyExplode = function () {
+    var t = this.explode;
+    this.parts.forEach(function (part) {
+      var e = part.def.explode || [0, 0, 0];
+      part.group.position.set(
+        part.base.x + e[0] * t,
+        part.base.y + e[1] * t,
+        part.base.z + e[2] * t
+      );
+      if (part.def.spread) {
+        var f = 1 + part.def.spread * t;
+        part.group.children.forEach(function (c, i) {
+          var b = part.childBase[i];
+          if (b) c.position.set(b.x * f, b.y, b.z * f);
+        });
+      }
+    });
+    if (this.vessel) {
+      var o = Math.max(0, 1 - t * 1.6);
+      this.vessel.children[0].material.opacity = 0.07 * o;
+      this.vessel.children[1].material.opacity = 0.85 * Math.max(0.12, o);
+    }
+  };
+
+  Viewer.prototype.setExplode = function (t) {
+    this.explodeTarget = Math.max(0, Math.min(1, t));
+    if (this.reduce) { this.explode = this.explodeTarget; this.applyExplode(); }
+  };
+
+  Viewer.prototype.setHover = function (id) {
+    if (this.hoverId === id) return;
+    this.hoverId = id;
+    this.parts.forEach(function (part) {
+      var on = part.def.partId === id;
+      part.mats.forEach(function (m) {
+        m.emissive.setHex(on ? 0xf2a900 : m.userData.emissive);
+        m.emissiveIntensity = on ? 0.42 : 1;
+      });
+    });
+    if (this.hooks.onHover) this.hooks.onHover(id);
+  };
+
+  Viewer.prototype.pick = function () {
+    if (this.pointer.x < -1) return null;
+    this.raycaster.setFromCamera(this.pointer, this.camera);
+    var hits = this.raycaster.intersectObjects(this.root.children, true);
+    for (var i = 0; i < hits.length; i++) {
+      var o = hits[i].object;
+      while (o) {
+        if (o.userData && o.userData.partId) return o.userData.partId;
+        o = o.parent;
+      }
+    }
+    return null;
+  };
+
+  Viewer.prototype.bindInput = function () {
+    var self = this, c = this.canvas;
+    var dragging = false, moved = 0, lx = 0, ly = 0, pinch = 0;
+
+    function toPointer(e) {
+      var r = c.getBoundingClientRect();
+      self.pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      self.pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    }
+
+    c.addEventListener("pointerdown", function (e) {
+      dragging = true; moved = 0; lx = e.clientX; ly = e.clientY;
+      c.classList.add("drag");
+      c.setPointerCapture && c.setPointerCapture(e.pointerId);
+    });
+    c.addEventListener("pointermove", function (e) {
+      toPointer(e);
+      if (!dragging) return;
+      var dx = e.clientX - lx, dy = e.clientY - ly;
+      moved += Math.abs(dx) + Math.abs(dy);
+      lx = e.clientX; ly = e.clientY;
+      self.theta -= dx * 0.007;
+      self.phi = Math.max(0.35, Math.min(2.75, self.phi - dy * 0.006));
+      if (moved > 24 && self.hooks.onGesture) self.hooks.onGesture("rotate");
+    });
+    function up(e) {
+      if (dragging && moved < 8) {
+        toPointer(e);
+        var id = self.pick();
+        if (id && self.hooks.onSelect) self.hooks.onSelect(id);
+      }
+      dragging = false; c.classList.remove("drag");
+    }
+    c.addEventListener("pointerup", up);
+    c.addEventListener("pointercancel", function () { dragging = false; c.classList.remove("drag"); });
+    c.addEventListener("pointerleave", function () { self.pointer.set(-2, -2); });
+
+    c.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      self.radius = Math.max(4.5, Math.min(20, self.radius + e.deltaY * 0.012));
+      if (self.hooks.onGesture) self.hooks.onGesture("zoom");
+    }, { passive: false });
+
+    c.addEventListener("touchmove", function (e) {
+      if (e.touches.length !== 2) return;
+      e.preventDefault();
+      var d = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      if (pinch) self.radius = Math.max(4.5, Math.min(20, self.radius - (d - pinch) * 0.02));
+      pinch = d;
+    }, { passive: false });
+    c.addEventListener("touchend", function () { pinch = 0; });
+
+    this._onResize = function () { self.resize(); };
+    window.addEventListener("resize", this._onResize);
+  };
+
+  Viewer.prototype.resize = function () {
+    var w = this.canvas.clientWidth, h = this.canvas.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  };
+
+  Viewer.prototype.resetView = function () {
+    this.theta = this.assembly.horizontal ? 0.5 : 0.62;
+    this.phi = 1.35;
+    this.radius = this.homeRadius;
+  };
+
+  Viewer.prototype.loop = function () {
+    if (!this.alive) return;
+    requestAnimationFrame(this.loop);
+
+    if (Math.abs(this.explode - this.explodeTarget) > 0.001) {
+      this.explode += (this.explodeTarget - this.explode) * 0.18;
+      this.applyExplode();
+    }
+
+    var sp = Math.sin(this.phi);
+    this.camera.position.set(
+      this.target.x + this.radius * sp * Math.sin(this.theta),
+      this.target.y + this.radius * Math.cos(this.phi),
+      this.target.z + this.radius * sp * Math.cos(this.theta)
+    );
+    this.camera.lookAt(this.target);
+
+    this.setHover(this.pick());
+    this.renderer.render(this.scene, this.camera);
+    if (this.hooks.onFrame) this.hooks.onFrame();
+  };
+
+  Viewer.prototype.screenPos = function (part) {
+    var v = new T.Vector3();
+    part.group.getWorldPosition(v);
+    v.project(this.camera);
+    if (v.z > 1) return null;
+    return {
+      x: (v.x * 0.5 + 0.5) * this.canvas.clientWidth,
+      y: (-v.y * 0.5 + 0.5) * this.canvas.clientHeight
+    };
+  };
+
+  Viewer.prototype.dispose = function () {
+    this.alive = false;
+    window.removeEventListener("resize", this._onResize);
+    try { this.renderer.dispose(); } catch (e) {}
+  };
+
+  /* ===================================================================
+     5. BRIDGES TO THE EXISTING STORE
+     -------------------------------------------------------------------
+     PRODUCTS / ICONS / app are declared with const in the main script,
+     so they live in the global lexical scope rather than on window.
+     These guards let the module load even if that script is missing.
+     =================================================================== */
+  function catalog() { try { return PRODUCTS; } catch (e) { return []; } }
+  function state()   { try { return app; } catch (e) { return {}; } }
+  function iconFor(k) { try { return ICONS[k] || ""; } catch (e) { return ""; } }
+  function price(n)  { try { return money(n); } catch (e) { return "£" + n; } }
+  function stState(p) { try { return stockState(p); } catch (e) { return p.stock ? "in" : "out"; } }
+  function stLabel(p) { try { return stockLabel(p); } catch (e) { return p.stock ? "In stock" : "Out of stock"; } }
+  function findPart(id) {
+    var list = catalog();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function ecom(ev, obj, extra) { if (typeof pushEcom === "function") pushEcom(ev, obj, extra); }
+  function evt(ev, params) { if (typeof pushEvent === "function") pushEvent(ev, params); }
+  function say(msg) { if (typeof toast === "function") toast(msg); }
+
+  function listItem(p, asm, index) {
+    var o;
+    try { o = itemPayload(p); }
+    catch (e) { o = { item_id: p.id, item_name: p.name, price: p.price }; }
+    o.index = index + 1;
+    o.item_list_id = "assembly_" + asm.id;
+    o.item_list_name = "Exploded view — " + asm.name;
+    return o;
+  }
+
+  function asmById(id) {
+    for (var i = 0; i < ASSEMBLIES.length; i++) if (ASSEMBLIES[i].id === id) return ASSEMBLIES[i];
+    return ASSEMBLIES[0];
+  }
+  function assembliesWith(partId) {
+    return ASSEMBLIES.filter(function (a) {
+      return a.parts.some(function (p) { return p.partId === partId; });
+    });
+  }
+
+  /* ===================================================================
+     6. VIEW
+     =================================================================== */
+  var view = { asmId: ASSEMBLIES[0].id, focus: null, viewer: null, labels: [], rows: {}, gestures: {} };
+
+  function openAssembly(id, focusPartId) {
+    view.asmId = id || view.asmId;
+    view.focus = focusPartId || null;
+    var s = state();
+    s.view = "assembly";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof render === "function") render();
+  }
+  window.openAssembly = openAssembly;
+
+  function stockDot(p) {
+    var st = stState(p);
+    var col = st === "in" ? "var(--ok)" : st === "low" ? "var(--warn)" : "var(--out)";
+    return '<span class="xv-dot" style="color:' + col + '"><i style="background:' + col + '"></i>' + stLabel(p) + "</span>";
+  }
+
+  function panelHTML(asm) {
+    var rows = asm.parts.map(function (def) {
+      var p = findPart(def.partId);
+      if (!p) return "";
+      return '<div class="xv-row" data-part="' + p.id + '">' +
+        '<span class="n">' + def.callout + "</span>" +
+        '<span class="m"><b>' + p.name + "</b>" +
+          '<span class="pn">' + p.id + "</span>" +
+          '<span class="nt">' + (def.note || p.cat) + "</span>" +
+          '<span class="nt">' + stockDot(p) + "</span>" +
+        "</span>" +
+        '<span class="r"><span class="pr">' + price(p.price) + "</span>" +
+          '<button class="add" data-add="' + p.id + '"' + (p.stock === 0 ? " disabled" : "") + ">" +
+          (p.stock === 0 ? "Backorder" : "Add") + "</button></span>" +
+        "</div>";
+    }).join("");
+
+    return '<div class="xv-panel">' +
+      "<h2>Parts list<span>" + asm.parts.length + " items</span></h2>" +
+      '<div class="xv-list">' + rows + "</div>" +
+      '<div class="xv-foot">Callout numbers match the OEM parts book. Select a part to open its page, or add it straight to the cart.</div>' +
+      "</div>";
+  }
+
+  function viewHTML(asm) {
+    var tabs = ASSEMBLIES.map(function (a) {
+      return '<button data-asm="' + a.id + '" class="' + (a.id === asm.id ? "on" : "") + '">' + a.id + "</button>";
+    }).join("");
+
+    return '<div class="crumb"><a onclick="navigate(\'catalog\')">Catalog</a> / Exploded views / ' + asm.name + "</div>" +
+      '<div class="xv">' +
+        '<div class="xv-stage">' +
+          '<canvas class="xv-canvas" id="xvCanvas"></canvas>' +
+          '<div class="xv-labels" id="xvLabels"></div>' +
+          '<div class="xv-head"><div><h1>' + asm.name + "</h1>" +
+            '<div class="xv-type">' + asm.type + " · " + asm.brand + "</div></div>" +
+            '<div class="xv-switch">' + tabs + "</div></div>" +
+          '<div class="xv-hint" id="xvHint">Drag to rotate · scroll to zoom · select a part to open it</div>' +
+          '<div class="xv-rail">' +
+            "<label>Separate</label>" +
+            '<input class="xv-slider" id="xvSlider" type="range" min="0" max="100" value="0" aria-label="Separate the assembly">' +
+            '<div class="xv-tools"><button id="xvReset">Reset view</button></div>' +
+          "</div>" +
+        "</div>" +
+        panelHTML(asm) +
+      "</div>" +
+      '<p style="color:var(--muted);font-size:13px;margin:16px 0 0">' + asm.blurb + "</p>";
+  }
+
+  function fallbackHTML(asm) {
+    return '<div class="crumb"><a onclick="navigate(\'catalog\')">Catalog</a> / Exploded views / ' + asm.name + "</div>" +
+      '<div class="xv"><div class="xv-stage"><div class="xv-fallback">' +
+        "<b>" + asm.name + " — " + asm.type + "</b>" +
+        "This browser can't display the 3D view, so the full parts list is on the right. " +
+        "Every part is listed in fitting order, top to bottom." +
+      "</div></div>" + panelHTML(asm) + "</div>";
+  }
+
+  /* ---------- mounting ---------- */
+  function teardown() {
+    if (view.viewer) { view.viewer.dispose(); view.viewer = null; }
+    view.labels = [];
+    view.rows = {};
+  }
+
+  function setHot(id) {
+    view.labels.forEach(function (l) { l.el.classList.toggle("hot", l.id === id); });
+    Object.keys(view.rows).forEach(function (k) { view.rows[k].classList.toggle("hot", k === id); });
+  }
+
+  function selectPart(asm, partId) {
+    var idx = 0;
+    asm.parts.forEach(function (d, i) { if (d.partId === partId) idx = i; });
+    var p = findPart(partId);
+    if (!p) return;
+    ecom("select_item", {
+      item_list_id: "assembly_" + asm.id,
+      item_list_name: "Exploded view — " + asm.name,
+      items: [listItem(p, asm, idx)]
+    });
+    if (typeof navigate === "function") navigate("product", partId);
+  }
+
+  function mount() {
+    var asm = asmById(view.asmId);
+    var host = document.getElementById("view");
+    var supported = hasWebGL();
+
+    host.innerHTML = supported ? viewHTML(asm) : fallbackHTML(asm);
+    wirePanel(asm);
+
+    ecom("view_item_list", {
+      item_list_id: "assembly_" + asm.id,
+      item_list_name: "Exploded view — " + asm.name,
+      items: asm.parts.map(function (d, i) {
+        var p = findPart(d.partId);
+        return p ? listItem(p, asm, i) : null;
+      }).filter(Boolean)
+    });
+
+    if (!supported) return;
+
+    ensureThree().then(function (ok) {
+      if (!ok || state().view !== "assembly") {
+        if (!ok) {
+          host.innerHTML = fallbackHTML(asm);
+          wirePanel(asm);
+        }
+        return;
+      }
+      var canvas = document.getElementById("xvCanvas");
+      if (!canvas) return;
+      buildLabels(asm);
+      view.gestures = {};
+
+      view.viewer = new Viewer(canvas, asm, {
+        onHover: setHot,
+        onSelect: function (id) { selectPart(asm, id); },
+        onGesture: function (kind) {
+          if (view.gestures[kind]) return;
+          view.gestures[kind] = 1;
+          evt("exploded_view_interact", { assembly_id: asm.id, method: kind });
+        },
+        onFrame: function () { positionLabels(); }
+      });
+
+      var slider = document.getElementById("xvSlider");
+      var hint = document.getElementById("xvHint");
+      slider.addEventListener("input", function () {
+        view.viewer.setExplode(slider.value / 100);
+        if (hint) hint.style.opacity = slider.value > 3 ? 0 : 1;
+      });
+      slider.addEventListener("change", function () {
+        evt("exploded_view_adjust", { assembly_id: asm.id, explode_pct: Number(slider.value) });
+      });
+      document.getElementById("xvReset").addEventListener("click", function () {
+        view.viewer.resetView();
+        slider.value = 0;
+        view.viewer.setExplode(0);
+        if (hint) hint.style.opacity = 1;
+      });
+
+      if (view.focus) {
+        slider.value = 65;
+        view.viewer.setExplode(0.65);
+        if (hint) hint.style.opacity = 0;
+        setHot(view.focus);
+        var row = view.rows[view.focus];
+        if (row && row.scrollIntoView) row.scrollIntoView({ block: "center" });
+        view.focus = null;
+      }
+    });
+  }
+
+  function wirePanel(asm) {
+    view.rows = {};
+    Array.prototype.forEach.call(document.querySelectorAll(".xv-row"), function (row) {
+      var id = row.getAttribute("data-part");
+      view.rows[id] = row;
+      row.addEventListener("mouseenter", function () {
+        setHot(id);
+        if (view.viewer) view.viewer.setHover(id);
+      });
+      row.addEventListener("mouseleave", function () { setHot(null); });
+      row.addEventListener("click", function (e) {
+        if (e.target.closest("[data-add]")) return;
+        selectPart(asm, id);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-add]"), function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var id = btn.getAttribute("data-add");
+        if (typeof addToCart === "function") addToCart(id, 1);
+        else say("Cart unavailable");
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-asm]"), function (btn) {
+      btn.addEventListener("click", function () {
+        teardown();
+        view.asmId = btn.getAttribute("data-asm");
+        mount();
+      });
+    });
+  }
+
+  function buildLabels(asm) {
+    var layer = document.getElementById("xvLabels");
+    if (!layer) return;
+    layer.innerHTML = "";
+    view.labels = [];
+    asm.parts.forEach(function (def, i) {
+      var p = findPart(def.partId);
+      if (!p) return;
+      var el = document.createElement("div");
+      el.className = "xv-lab" + (p.stock === 0 ? " oos" : "");
+      el.innerHTML = '<span class="n">' + def.callout + "</span>" + p.name +
+        ' <span class="pn">' + p.id + "</span>";
+      el.addEventListener("click", function () { selectPart(asm, p.id); });
+      el.addEventListener("mouseenter", function () {
+        setHot(p.id);
+        if (view.viewer) view.viewer.setHover(p.id);
+      });
+      layer.appendChild(el);
+      view.labels.push({ id: p.id, el: el, i: i });
+    });
+  }
+
+  function positionLabels() {
+    var v = view.viewer;
+    if (!v) return;
+    var horiz = !!v.assembly.horizontal;
+    var open = v.explode > 0.1;
+    v.parts.forEach(function (part, i) {
+      var lab = view.labels[i];
+      if (!lab) return;
+      var show = open || v.hoverId === part.def.partId;
+      if (!show) { lab.el.classList.remove("vis"); return; }
+      var s = v.screenPos(part);
+      if (!s) { lab.el.classList.remove("vis"); return; }
+      var dx = horiz ? 0 : 96;
+      var dy = horiz ? (i % 2 ? 46 : -46) : 0;
+      lab.el.style.left = (s.x + dx) + "px";
+      lab.el.style.top = (s.y + dy) + "px";
+      lab.el.classList.add("vis");
+    });
+  }
+
+  /* ===================================================================
+     7. ENTRY POINTS ELSEWHERE IN THE STORE
+     =================================================================== */
+  var PROMO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#f2a900" stroke-width="1.5">' +
+    '<path d="M12 3.2l6.2 3.1-6.2 3.1-6.2-3.1z"/><path d="M5.8 12.4l6.2 3.1 6.2-3.1"/>' +
+    '<path d="M5.8 17.6l6.2 3.1 6.2-3.1"/></svg>';
+
+  function promoHTML() {
+    return '<div class="xv-promo" id="xvPromo">' +
+      '<span class="ic">' + PROMO_ICON + "</span>" +
+      "<span><b>Not sure which part you need?</b>" +
+      "<span>Open the mixer in 3D, pull it apart, and pick the part off the machine.</span></span>" +
+      '<span class="go">Open exploded view →</span></div>';
+  }
+
+  function fitsHTML(partId) {
+    var list = assembliesWith(partId);
+    if (!list.length) return "";
+    var links = list.map(function (a) {
+      var callout = 0;
+      a.parts.forEach(function (d) { if (d.partId === partId) callout = d.callout; });
+      return '<a data-open="' + a.id + '"><b>' + a.name + "</b> <span style=\"color:var(--muted)\">" +
+        a.type + '</span><span class="cn">item ' + callout + "</span></a>";
+    }).join("");
+    return '<div class="xv-fits"><h3>Where this part fits</h3>' + links +
+      '<div style="font-size:12px;color:var(--muted);margin-top:8px">' +
+      "Opens the 3D view with this part highlighted.</div></div>";
+  }
+
+  function decorate(s) {
+    if (s.view === "catalog") {
+      var cat = document.querySelector(".catalog");
+      if (cat && !document.getElementById("xvPromo")) {
+        cat.insertAdjacentHTML("beforebegin", promoHTML());
+        document.getElementById("xvPromo").addEventListener("click", function () {
+          evt("exploded_view_open", { source: "catalog_promo" });
+          openAssembly(view.asmId);
+        });
+      }
+    }
+    if (s.view === "product") {
+      var info = document.querySelector(".pd-info");
+      if (!info) return;
+      var html = fitsHTML(s.productId);
+      if (!html) return;
+      info.insertAdjacentHTML("beforeend", html);
+      Array.prototype.forEach.call(info.querySelectorAll("[data-open]"), function (a) {
+        a.addEventListener("click", function () {
+          evt("exploded_view_open", { source: "product_page", item_id: s.productId });
+          openAssembly(a.getAttribute("data-open"), s.productId);
+        });
+      });
+    }
+  }
+
+  /* ===================================================================
+     8. BOOT
+     =================================================================== */
+  function boot() {
+    injectCSS();
+
+    var strip = document.getElementById("catStrip");
+    if (strip && !strip.querySelector("[data-xv-nav]")) {
+      var a = document.createElement("a");
+      a.setAttribute("data-xv-nav", "1");
+      a.style.color = "var(--amber)";
+      a.style.fontWeight = "600";
+      a.textContent = "3D exploded views";
+      a.addEventListener("click", function () {
+        evt("exploded_view_open", { source: "nav" });
+        openAssembly(view.asmId);
+      });
+      strip.appendChild(a);
+    }
+
+    if (typeof window.render !== "function") return;
+    var base = window.render;
+    window.render = function () {
+      var s = state();
+      teardown();
+      if (s.view === "assembly") {
+        if (typeof syncHeader === "function") syncHeader();
+        mount();
+        return;
+      }
+      base.apply(this, arguments);
+      decorate(s);
+    };
+
+    decorate(state()); // the store already rendered once before this script ran
+  }
+
+  /* Public API — add assemblies or builders without editing this file. */
+  window.MixPartsExplodedView = {
+    assemblies: ASSEMBLIES,
+    builders: BUILDERS,
+    open: openAssembly,
+    render: function () { if (typeof render === "function") render(); }
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+
+</body>
+</html>
